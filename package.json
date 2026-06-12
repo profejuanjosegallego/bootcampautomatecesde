@@ -1,0 +1,9 @@
+{
+  "name": "bootcamp-power-automate-cesde",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Microsite interactivo + guion del facilitador para el Bootcamp de Automatización con Power Automate (CESDE)",
+  "dependencies": {
+    "mongodb": "^6.5.0"
+  }
+}

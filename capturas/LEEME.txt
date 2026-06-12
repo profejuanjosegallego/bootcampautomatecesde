@@ -1,0 +1,37 @@
+CAPTURAS DEL TUTORIAL — Bootcamp Power Automate
+================================================
+
+Orden del tutorial: PRIMERO el formulario (Forms), LUEGO el flujo.
+Guarda los pantallazos con ESTE nombre exacto (minúscula, SIN guion):
+
+  --- EXCEL (OneDrive) ---
+  excel.png   ->  (opcional) El Excel Registro_Requerimientos.xlsx ya subido a OneDrive, mostrando la tabla
+
+  --- FORMULARIO (Microsoft Forms) ---
+  paso5.png   ->  Pantalla de Microsoft Forms (bienvenida / Nuevo formulario)          [LISTA]
+  paso6.png   ->  El formulario "Solicitud de requerimiento" con sus 5 campos listos
+
+  --- FLUJO (Power Automate) ---
+  paso1.png   ->  make.powerautomate.com - pantalla de Inicio (menú izquierdo)         [LISTA]
+  paso2.png   ->  Ventana "Crear un flujo de nube automatizado" - campo Nombre         [LISTA]
+  paso3.png   ->  Disparador "Cuando se envía una respuesta nueva" (Forms) seleccionado [LISTA]
+  paso4.png   ->  Editor abierto con la tarjeta del disparador (Parámetros no válidos)  [LISTA]
+  paso7.png   ->  Campo "Id. del formulario" con TU formulario ya elegido (conectado)
+  paso8.png   ->  Acción "Obtener los detalles de la respuesta" (Id. de respuesta)
+  paso9.png   ->  Acción "Iniciar y esperar una aprobación" (tipo, título, asignado)
+  paso10.png  ->  La "Condición": Resultado es igual a Approve (ramas True/False)   [LISTA]
+  paso11.png  ->  Rama True: "Agregar una fila a una tabla" (Excel) configurada      [LISTA]
+  paso12.png  ->  Rama True: "Enviar un correo (V2)" de aprobado configurado         [LISTA]
+  paso13.png  ->  Rama False: Agregar fila (Estado=Rechazado) + Enviar correo
+  paso14.png  ->  Guardar y Probar: el correo recibido y/o la fila en Excel (cierre)
+
+Reglas:
+- Formato PNG y nombre EXACTO: paso1.png ... paso14.png
+- Si falta alguna, no pasa nada: el tutorial simplemente no la muestra.
+- Se ven en la vista del estudiante (Bloque 3) y en tu guion del facilitador.
+- En el sitio publicado: tu-proyecto.vercel.app/capturas/paso5.png
+
+COMO CAPTURAR EN WINDOWS:
+- Tecla  Windows + Shift + S  -> seleccionas el área -> se copia.
+- Pega en Paint o Recortes y "Guardar como" pasoN.png en esta carpeta.
+- Consejo: recorta solo el panel (no toda la pantalla) para que se lea en el celular.

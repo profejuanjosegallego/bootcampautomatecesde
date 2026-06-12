@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#1542c4" />
+<title>Guion del Facilitador · Bootcamp Power Automate</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<meta name="description" content="Guion del facilitador para construir y probar paso a paso el flujo de Microsoft Power Automate del Bootcamp de Automatización de CESDE: insumos, construcción, pruebas y panel de resultados." />
+<meta name="robots" content="noindex" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config={theme:{extend:{
+    fontFamily:{sans:['"Plus Jakarta Sans"','system-ui','sans-serif'],display:['Sora','system-ui','sans-serif']},
+    colors:{brand:{50:'#eef4ff',100:'#d9e6ff',200:'#b9d2ff',300:'#8ab4ff',400:'#5a8fff',500:'#2f6bff',600:'#1a54e8',700:'#1542c4',800:'#163a9e',900:'#15327d',950:'#0f2152'},ink:'#0b1530'}
+  }}}
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  [data-lucide]{width:1em;height:1em}
+  .toc-link.active{background:#eef4ff;color:#1542c4}
+  #lightbox{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+  #lightbox img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+</style>
+</head>
+<body class="font-sans text-ink bg-slate-100 antialiased">
+<div id="lightbox" class="hidden" onclick="this.style.display='none'"><img id="lightboxImg" alt="captura"></div>
+
+<header class="bg-gradient-to-br from-brand-700 via-brand-800 to-brand-950 text-white">
+  <div class="max-w-5xl mx-auto px-5 py-9">
+    <span class="inline-flex items-center gap-2 text-xs font-bold tracking-wide bg-white/15 ring-1 ring-white/20 rounded-full px-3 py-1.5"><i data-lucide="mic"></i> SOLO PARA EL FACILITADOR · JUAN JOSÉ</span>
+    <h1 class="font-display font-extrabold text-2xl sm:text-3xl mt-3">Guion del reto · probar hoy, dictar mañana</h1>
+    <p class="text-white/80 mt-1.5 text-[14px]">Bootcamp de Automatización con Power Automate — CESDE · 2 grupos de 3 h (8–11 y 11–2)</p>
+  </div>
+</header>
+
+<div class="max-w-5xl mx-auto px-5 grid md:grid-cols-[230px_1fr] gap-7 py-8">
+
+  <!-- TOC -->
+  <nav class="md:sticky md:top-5 self-start bg-white ring-1 ring-slate-200 rounded-2xl p-3 text-sm shadow-sm">
+    <p class="text-[11px] font-bold tracking-wider text-slate-400 uppercase px-2 mb-1">Contenido</p>
+    <a href="#prevuelo" class="toc-link flex items-center gap-2 px-2.5 py-2 rounded-lg text-slate-700 hover:bg-brand-50"><i data-lucide="check-square"></i> Checklist pre-vuelo</a>
+    <a href="#insumos" class="toc-link flex items-center gap-2 px-2.5 py-2 rounded-lg text-slate-700 hover:bg-brand-50"><i data-lucide="boxes"></i> Insumos (Form + Excel)</a>
+    <a href="#construir" class="toc-link flex items-center gap-2 px-2.5 py-2 rounded-lg text-slate-700 hover:bg-brand-50"><i data-lucide="wrench"></i> Construir el flujo</a>
+    <a href="#pruebas" class="toc-link flex items-center gap-2 px-2.5 py-2 rounded-lg text-slate-700 hover:bg-brand-50"><i data-lucide="flask-conical"></i> Probar hoy (4 casos)</a>
+    <a href="#guion" class="toc-link flex items-center gap-2 px-2.5 py-2 rounded-lg text-slate-700 hover:bg-brand-50"><i data-lucide="presentation"></i> Guion 3 horas</a>
+    <a href="#descrestar" class="toc-link flex items-center gap-2 px-2.5 py-2 rounded-lg text-slate-700 hover:bg-brand-50"><i data-lucide="sparkles"></i> Momentos “wow”</a>
+    <a href="#fallos" class="toc-link flex items-center gap-2 px-2.5 py-2 rounded-lg text-slate-700 hover:bg-brand-50"><i data-lucide="life-buoy"></i> Si algo falla</a>
+    <a href="#qr" class="toc-link flex items-center gap-2 px-2.5 py-2 rounded-lg text-slate-700 hover:bg-brand-50"><i data-lucide="qr-code"></i> QR estudiantes</a>
+    <a href="#resultados" class="toc-link flex items-center gap-2 px-2.5 py-2 rounded-lg text-slate-700 hover:bg-brand-50"><i data-lucide="bar-chart-3"></i> Ver respuestas</a>
+  </nav>
+
+  <main class="min-w-0">
+
+    <!-- PRE-VUELO -->
+    <section id="prevuelo" class="scroll-mt-5">
+      <h2 class="font-display font-extrabold text-xl flex items-center gap-2 border-l-4 border-brand-600 pl-3"><i data-lucide="check-square" class="text-brand-600"></i> Checklist pre-vuelo (hazlo HOY)</h2>
+      <div class="bg-white ring-1 ring-slate-200 rounded-2xl p-5 mt-3 shadow-sm" id="chk">
+        <label class="flex gap-3 items-start py-2.5 border-b border-dashed border-slate-200 cursor-pointer"><input type="checkbox" class="w-5 h-5 mt-0.5 accent-emerald-500"><span class="text-[14.5px]">Inicio sesión en <b>make.powerautomate.com</b> con la cuenta institucional y carga sin errores.</span></label>
+        <label class="flex gap-3 items-start py-2.5 border-b border-dashed border-slate-200 cursor-pointer"><input type="checkbox" class="w-5 h-5 mt-0.5 accent-emerald-500"><span class="text-[14.5px]">Tengo creado el <b>Microsoft Form</b> de solicitud.</span></label>
+        <label class="flex gap-3 items-start py-2.5 border-b border-dashed border-slate-200 cursor-pointer"><input type="checkbox" class="w-5 h-5 mt-0.5 accent-emerald-500"><span class="text-[14.5px]">Tengo el <b>Excel en OneDrive</b> con una <b>tabla con formato</b> (Insertar → Tabla).</span></label>
+        <label class="flex gap-3 items-start py-2.5 border-b border-dashed border-slate-200 cursor-pointer"><input type="checkbox" class="w-5 h-5 mt-0.5 accent-emerald-500"><span class="text-[14.5px]">Probé el conector de <b>Outlook</b> (envié un correo de prueba).</span></label>
+        <label class="flex gap-3 items-start py-2.5 border-b border-dashed border-slate-200 cursor-pointer"><input type="checkbox" class="w-5 h-5 mt-0.5 accent-emerald-500"><span class="text-[14.5px]">Probé el conector de <b>Approvals</b> — recibo la tarjeta.</span></label>
+        <label class="flex gap-3 items-start py-2.5 border-b border-dashed border-slate-200 cursor-pointer"><input type="checkbox" class="w-5 h-5 mt-0.5 accent-emerald-500"><span class="text-[14.5px]">Corrí el flujo completo de punta a punta <b>con éxito al menos una vez</b>.</span></label>
+        <label class="flex gap-3 items-start py-2.5 border-b border-dashed border-slate-200 cursor-pointer"><input type="checkbox" class="w-5 h-5 mt-0.5 accent-emerald-500"><span class="text-[14.5px]">Desplegué el sitio en <b>Vercel</b> y la evaluación guarda en MongoDB (probé un envío).</span></label>
+        <label class="flex gap-3 items-start py-2.5 border-b border-dashed border-slate-200 cursor-pointer"><input type="checkbox" class="w-5 h-5 mt-0.5 accent-emerald-500"><span class="text-[14.5px]">Generé el <b>QR</b> de la URL y lo tengo en una diapositiva.</span></label>
+        <label class="flex gap-3 items-start py-2.5 cursor-pointer"><input type="checkbox" class="w-5 h-5 mt-0.5 accent-emerald-500"><span class="text-[14.5px]">Plan B: capturas/video del flujo por si falla el internet de la sala.</span></label>
+      </div>
+    </section>
+
+    <!-- INSUMOS -->
+    <section id="insumos" class="scroll-mt-5 mt-9">
+      <h2 class="font-display font-extrabold text-xl flex items-center gap-2 border-l-4 border-brand-600 pl-3"><i data-lucide="boxes" class="text-brand-600"></i> Insumos que el flujo necesita</h2>
+
+      <div class="bg-white ring-1 ring-slate-200 rounded-2xl p-5 mt-3 shadow-sm">
+        <h3 class="font-bold flex items-center gap-2"><i data-lucide="clipboard-list" class="text-brand-600"></i> 1 · Microsoft Form “Solicitud de requerimiento”</h3>
+        <p class="text-sm text-slate-500 mt-1">En <b>forms.office.com</b>, con estas preguntas (clave para los 4 escenarios):</p>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-[13.5px] border-collapse">
+            <thead><tr class="bg-brand-50 text-brand-800"><th class="border border-slate-200 px-3 py-2 text-left">Pregunta</th><th class="border border-slate-200 px-3 py-2 text-left">Tipo</th><th class="border border-slate-200 px-3 py-2 text-left">Para qué</th></tr></thead>
+            <tbody>
+              <tr><td class="border border-slate-200 px-3 py-2">Nombre del solicitante</td><td class="border border-slate-200 px-3 py-2">Texto</td><td class="border border-slate-200 px-3 py-2">Saludar en el correo</td></tr>
+              <tr><td class="border border-slate-200 px-3 py-2">Correo del solicitante</td><td class="border border-slate-200 px-3 py-2">Texto</td><td class="border border-slate-200 px-3 py-2">Destino de la notificación</td></tr>
+              <tr><td class="border border-slate-200 px-3 py-2">Tipo de requerimiento</td><td class="border border-slate-200 px-3 py-2">Opción</td><td class="border border-slate-200 px-3 py-2">Permiso / Insumo / Certificado</td></tr>
+              <tr><td class="border border-slate-200 px-3 py-2">Descripción / justificación</td><td class="border border-slate-200 px-3 py-2">Texto largo</td><td class="border border-slate-200 px-3 py-2">Caso “incompleto” = vacío</td></tr>
+              <tr><td class="border border-slate-200 px-3 py-2">Fecha requerida</td><td class="border border-slate-200 px-3 py-2">Fecha</td><td class="border border-slate-200 px-3 py-2">Caso “vencido” = fecha pasada</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-emerald-50 ring-1 ring-emerald-200 rounded-lg px-3.5 py-2.5 text-[13.5px] text-emerald-800 mt-3 flex gap-2"><i data-lucide="lightbulb" class="mt-0.5"></i><div>Deja “Descripción” como <b>no obligatoria</b> para poder demostrar el escenario de <b>datos incompletos</b>.</div></div>
+      </div>
+
+      <div class="bg-white ring-1 ring-slate-200 rounded-2xl p-5 mt-4 shadow-sm">
+        <h3 class="font-bold flex items-center gap-2"><i data-lucide="table" class="text-brand-600"></i> 2 · Excel en línea — repositorio/trazabilidad</h3>
+        <p class="text-sm text-slate-500 mt-1">Nuevo libro en OneDrive: <b>Registro_Requerimientos.xlsx</b>. Crea encabezados y conviértelo en <b>Tabla</b> (selecciona el rango → Insertar → Tabla). Sin tabla, Power Automate no la verá.</p>
+        <a href="Registro_Requerimientos.xlsx" download class="inline-flex items-center gap-2 mt-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg px-4 py-2.5 text-sm transition"><i data-lucide="file-spreadsheet"></i> Descargar Excel ya listo (con tabla)</a>
+        <p class="text-[12px] text-slate-400 mt-1.5">Ya viene con la tabla <b>Tabla1</b> y los encabezados. Súbelo a tu OneDrive y úsalo directo.</p>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-[13px] border-collapse">
+            <thead><tr class="bg-brand-50 text-brand-800">
+              <th class="border border-slate-200 px-3 py-2">Solicitante</th><th class="border border-slate-200 px-3 py-2">Correo</th><th class="border border-slate-200 px-3 py-2">Tipo</th><th class="border border-slate-200 px-3 py-2">Estado</th><th class="border border-slate-200 px-3 py-2">FechaRegistro</th><th class="border border-slate-200 px-3 py-2">Aprobador</th>
+            </tr></thead>
+            <tbody><tr><td colspan="6" class="border border-slate-200 px-3 py-2 text-slate-400">El flujo escribe las filas automáticamente.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white ring-1 ring-slate-200 rounded-2xl p-5 mt-4 shadow-sm">
+        <h3 class="font-bold flex items-center gap-2"><i data-lucide="plug" class="text-brand-600"></i> 3 · Conectores</h3>
+        <p class="text-sm text-slate-500 mt-1">Outlook, Approvals y Excel Online (OneDrive for Business), todos con la misma cuenta <b>@cesde.edu.co</b>.</p>
+      </div>
+    </section>
+
+    <!-- CONSTRUIR -->
+    <section id="construir" class="scroll-mt-5 mt-9">
+      <h2 class="font-display font-extrabold text-xl flex items-center gap-2 border-l-4 border-brand-600 pl-3"><i data-lucide="wrench" class="text-brand-600"></i> Construir el flujo · paso a paso</h2>
+
+      <div class="bg-emerald-50 ring-1 ring-emerald-200 rounded-xl p-4 mt-3 text-[14px] text-emerald-900 flex gap-2.5">
+        <i data-lucide="navigation" class="mt-0.5 shrink-0 text-emerald-600"></i>
+        <div><b>Ruta rápida para probar AHORA:</b> abre <b>make.powerautomate.com</b> → inicia sesión con <b>@cesde.edu.co</b> → menú izquierdo <b>+ Crear</b> → <b>Flujo de nube automatizado</b>. Sigue los pasos de abajo; en ~15 min lo tienes probado.</div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 mt-3 mb-1 text-[13px]">
+        <span class="inline-flex items-center gap-1.5 bg-white ring-1 ring-slate-200 rounded-lg px-3 py-2 font-semibold"><i data-lucide="clipboard-list" class="text-brand-600"></i> Forms</span>
+        <i data-lucide="arrow-right" class="text-brand-500"></i>
+        <span class="inline-flex items-center gap-1.5 bg-white ring-1 ring-slate-200 rounded-lg px-3 py-2 font-semibold"><i data-lucide="file-text" class="text-brand-600"></i> Detalles</span>
+        <i data-lucide="arrow-right" class="text-brand-500"></i>
+        <span class="inline-flex items-center gap-1.5 bg-white ring-1 ring-slate-200 rounded-lg px-3 py-2 font-semibold"><i data-lucide="user-check" class="text-brand-600"></i> Aprobación</span>
+        <i data-lucide="arrow-right" class="text-brand-500"></i>
+        <span class="inline-flex items-center gap-1.5 bg-white ring-1 ring-slate-200 rounded-lg px-3 py-2 font-semibold"><i data-lucide="git-branch" class="text-brand-600"></i> Condición</span>
+        <i data-lucide="arrow-right" class="text-brand-500"></i>
+        <span class="inline-flex items-center gap-1.5 bg-white ring-1 ring-slate-200 rounded-lg px-3 py-2 font-semibold"><i data-lucide="mail" class="text-brand-600"></i> Correo + <i data-lucide="table" class="text-brand-600"></i> Excel</span>
+      </div>
+
+      <div class="bg-white ring-1 ring-slate-200 rounded-2xl p-5 mt-3 shadow-sm space-y-4" id="buildSteps"></div>
+    </section>
+
+    <!-- PRUEBAS -->
+    <section id="pruebas" class="scroll-mt-5 mt-9">
+      <h2 class="font-display font-extrabold text-xl flex items-center gap-2 border-l-4 border-brand-600 pl-3"><i data-lucide="flask-conical" class="text-brand-600"></i> Probar HOY · los 4 escenarios</h2>
+      <p class="text-sm text-slate-500 mt-2 pl-1">Llena el Form con estos datos y observa cómo responde el flujo. Esta es la “Prueba de Fuego”.</p>
+      <div class="bg-white ring-1 ring-slate-200 rounded-2xl p-5 mt-3 shadow-sm overflow-x-auto">
+        <table class="w-full text-[13.5px] border-collapse">
+          <thead><tr class="bg-brand-50 text-brand-800"><th class="border border-slate-200 px-3 py-2 text-left">Escenario</th><th class="border border-slate-200 px-3 py-2 text-left">Qué pones en el Form</th><th class="border border-slate-200 px-3 py-2 text-left">Resultado esperado</th></tr></thead>
+          <tbody>
+            <tr><td class="border border-slate-200 px-3 py-2"><span class="inline-block rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold px-2.5 py-1">Aprobado</span></td><td class="border border-slate-200 px-3 py-2">Todo completo, fecha futura. En la aprobación das <b>Aprobar</b>.</td><td class="border border-slate-200 px-3 py-2">Correo de aprobación + fila en Excel (Aprobado).</td></tr>
+            <tr><td class="border border-slate-200 px-3 py-2"><span class="inline-block rounded-full bg-rose-100 text-rose-700 text-[11px] font-bold px-2.5 py-1">Rechazado</span></td><td class="border border-slate-200 px-3 py-2">Todo completo, das <b>Rechazar</b> con comentario.</td><td class="border border-slate-200 px-3 py-2">Correo de rechazo (con comentario) + fila (Rechazado).</td></tr>
+            <tr><td class="border border-slate-200 px-3 py-2"><span class="inline-block rounded-full bg-amber-100 text-amber-700 text-[11px] font-bold px-2.5 py-1">Incompleto</span></td><td class="border border-slate-200 px-3 py-2">Dejas la <b>Descripción vacía</b>.</td><td class="border border-slate-200 px-3 py-2">(Opcional) una condición detecta el vacío y no continúa.</td></tr>
+            <tr><td class="border border-slate-200 px-3 py-2"><span class="inline-block rounded-full bg-sky-100 text-sky-700 text-[11px] font-bold px-2.5 py-1">Vencido</span></td><td class="border border-slate-200 px-3 py-2"><b>Fecha requerida en el pasado</b>.</td><td class="border border-slate-200 px-3 py-2">(Opcional) el correo marca “fuera de plazo”.</td></tr>
+          </tbody>
+        </table>
+        <div class="bg-brand-50 ring-1 ring-brand-100 rounded-lg px-3.5 py-2.5 text-[13.5px] text-slate-700 mt-3 flex gap-2"><i data-lucide="info" class="text-brand-600 mt-0.5"></i><div>Para mañana basta dominar <b>Aprobado</b> y <b>Rechazado</b> en vivo. Incompleto/Vencido los muestras como “siguiente nivel” si el tiempo alcanza.</div></div>
+        <div class="bg-amber-50 ring-1 ring-amber-200 rounded-lg px-3.5 py-2.5 text-[13.5px] text-amber-800 mt-2 flex gap-2"><i data-lucide="timer" class="mt-0.5"></i><div><b>Cronométrate hoy:</b> desde que envías el Form hasta que llega el correo deben pasar segundos. Si tarda, revisa el historial de ejecuciones.</div></div>
+      </div>
+    </section>
+
+    <!-- GUION -->
+    <section id="guion" class="scroll-mt-5 mt-9">
+      <h2 class="font-display font-extrabold text-xl flex items-center gap-2 border-l-4 border-brand-600 pl-3"><i data-lucide="presentation" class="text-brand-600"></i> Guion de 3 horas (comprimido)</h2>
+      <p class="text-sm text-slate-500 mt-2 pl-1">Adaptación de la agenda de 6 h a tu bloque de 3 h. Igual para 8–11 y 11–2.</p>
+      <div class="bg-white ring-1 ring-slate-200 rounded-2xl p-5 mt-3 shadow-sm divide-y divide-slate-100" id="agenda"></div>
+    </section>
+
+    <!-- DESCRESTAR -->
+    <section id="descrestar" class="scroll-mt-5 mt-9">
+      <h2 class="font-display font-extrabold text-xl flex items-center gap-2 border-l-4 border-brand-600 pl-3"><i data-lucide="sparkles" class="text-brand-600"></i> Momentos “wow” (para descrestarlos)</h2>
+      <div class="bg-white ring-1 ring-slate-200 rounded-2xl p-5 mt-3 shadow-sm space-y-3 text-[14.5px]">
+        <div class="flex gap-3"><i data-lucide="mail-check" class="text-brand-600 mt-0.5"></i><div><b>El correo en vivo:</b> proyecta tu Outlook y envía el Form delante de ellos. Que vean llegar el correo en segundos.</div></div>
+        <div class="flex gap-3"><i data-lucide="table-2" class="text-brand-600 mt-0.5"></i><div><b>La fila que aparece sola:</b> deja el Excel proyectado; al aprobar, la fila se escribe sola. Genera aplausos.</div></div>
+        <div class="flex gap-3"><i data-lucide="timer" class="text-brand-600 mt-0.5"></i><div><b>“¿Cuántas horas les quité?”</b> Usa el simulador (manual = horas vs flujo = 12 s) para cerrar el argumento.</div></div>
+        <div class="flex gap-3"><i data-lucide="smartphone" class="text-brand-600 mt-0.5"></i><div><b>Aprobar desde el celular:</b> aprueba desde la tarjeta en tu teléfono/Teams para mostrar movilidad.</div></div>
+        <div class="flex gap-3"><i data-lucide="git-compare" class="text-brand-600 mt-0.5"></i><div><b>Antes y después:</b> muestra el BPMN AS-IS lleno de tareas manuales vs el TO-BE casi todo automático.</div></div>
+      </div>
+    </section>
+
+    <!-- FALLOS -->
+    <section id="fallos" class="scroll-mt-5 mt-9">
+      <h2 class="font-display font-extrabold text-xl flex items-center gap-2 border-l-4 border-brand-600 pl-3"><i data-lucide="life-buoy" class="text-brand-600"></i> Si algo falla (troubleshooting)</h2>
+      <div class="bg-white ring-1 ring-slate-200 rounded-2xl p-5 mt-3 shadow-sm overflow-x-auto">
+        <table class="w-full text-[13.5px] border-collapse">
+          <thead><tr class="bg-brand-50 text-brand-800"><th class="border border-slate-200 px-3 py-2 text-left">Síntoma</th><th class="border border-slate-200 px-3 py-2 text-left">Causa probable / solución</th></tr></thead>
+          <tbody>
+            <tr><td class="border border-slate-200 px-3 py-2">El flujo no arranca al enviar el Form</td><td class="border border-slate-200 px-3 py-2">Trigger apunta a otro formulario o tarda. Revisa <b>Id. del formulario</b> y el <b>historial de ejecuciones</b>.</td></tr>
+            <tr><td class="border border-slate-200 px-3 py-2">No aparecen los campos del Form</td><td class="border border-slate-200 px-3 py-2">Falta la acción <b>“Obtener los detalles de la respuesta”</b>.</td></tr>
+            <tr><td class="border border-slate-200 px-3 py-2">“No se encuentra la tabla” en Excel</td><td class="border border-slate-200 px-3 py-2">El rango no está como <b>Tabla</b>. El archivo debe estar en OneDrive/SharePoint, no local.</td></tr>
+            <tr><td class="border border-slate-200 px-3 py-2">No llega la tarjeta de aprobación</td><td class="border border-slate-200 px-3 py-2">Reautoriza el conector <b>Approvals</b> y verifica el correo del aprobador.</td></tr>
+            <tr><td class="border border-slate-200 px-3 py-2">El correo no sale</td><td class="border border-slate-200 px-3 py-2">Reautoriza <b>Outlook</b>; revisa que “Para” tenga un correo válido.</td></tr>
+            <tr><td class="border border-slate-200 px-3 py-2">Internet caído en la sala</td><td class="border border-slate-200 px-3 py-2">Plan B: reproduce el <b>video/capturas</b> del flujo funcionando.</td></tr>
+            <tr><td class="border border-slate-200 px-3 py-2">La evaluación no guarda</td><td class="border border-slate-200 px-3 py-2"><b>MONGODB_URI</b> mal puesta en Vercel. Revisa el panel y vuelve a desplegar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- QR -->
+    <section id="qr" class="scroll-mt-5 mt-9">
+      <h2 class="font-display font-extrabold text-xl flex items-center gap-2 border-l-4 border-brand-600 pl-3"><i data-lucide="qr-code" class="text-brand-600"></i> QR para proyectar a los estudiantes</h2>
+      <p class="text-sm text-slate-500 mt-2 pl-1">Pega la URL que te dé Vercel y se genera el QR para mostrar en pantalla.</p>
+      <div class="bg-white ring-1 ring-slate-200 rounded-2xl p-5 mt-3 shadow-sm">
+        <input id="urlIn" placeholder="https://tu-proyecto.vercel.app" class="w-full rounded-xl border border-slate-200 px-3.5 py-3 text-[15px] focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none" />
+        <button onclick="genQR()" class="mt-3 inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl px-5 py-3 transition"><i data-lucide="qr-code"></i> Generar QR</button>
+        <div id="qrBox" class="hidden items-center gap-5 flex-wrap mt-5">
+          <img id="qrImg" width="220" height="220" class="rounded-xl ring-1 ring-slate-200 bg-white p-1.5" alt="QR" />
+          <div>
+            <p id="qrUrl" class="font-bold"></p>
+            <p class="text-sm text-slate-500">Proyéctalo al inicio. Sirve para ambas jornadas.</p>
+          </div>
+        </div>
+        <div class="bg-brand-50 ring-1 ring-brand-100 rounded-lg px-3.5 py-2.5 text-[13.5px] text-slate-700 mt-4 flex gap-2"><i data-lucide="wifi" class="text-brand-600 mt-0.5"></i><div>El QR usa un servicio externo (requiere internet en la sala). Guarda la imagen como respaldo.</div></div>
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section id="resultados" class="scroll-mt-5 mt-9 mb-10">
+      <h2 class="font-display font-extrabold text-xl flex items-center gap-2 border-l-4 border-brand-600 pl-3"><i data-lucide="bar-chart-3" class="text-brand-600"></i> Ver las respuestas en vivo</h2>
+      <div class="bg-white ring-1 ring-slate-200 rounded-2xl p-5 mt-3 shadow-sm">
+        <div class="flex flex-wrap gap-2 items-end">
+          <div class="flex-1 min-w-[180px]">
+            <label class="block text-sm font-semibold mb-1.5">Clave de administrador (ADMIN_KEY)</label>
+            <input id="resKey" type="password" placeholder="ej: cesde2026" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100">
+          </div>
+          <button onclick="cargarResultados()" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl px-4 py-2.5 text-sm transition"><i data-lucide="refresh-cw"></i> Ver respuestas</button>
+          <button onclick="descargarCsvRes()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl px-4 py-2.5 text-sm transition"><i data-lucide="download"></i> Descargar CSV</button>
+        </div>
+
+        <div id="resMsg" class="hidden mt-3 text-sm rounded-lg px-3 py-2 font-semibold"></div>
+        <div id="resSummary" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4"></div>
+        <div id="resTableWrap" class="hidden mt-4 overflow-x-auto"></div>
+
+        <div class="bg-emerald-50 ring-1 ring-emerald-200 rounded-lg px-3.5 py-2.5 text-[13.5px] text-emerald-800 mt-4 flex gap-2"><i data-lucide="lightbulb" class="mt-0.5"></i><div>Funciona solo en el <b>sitio publicado</b> (Vercel). La clave es la variable <b>ADMIN_KEY</b> de Vercel. Dale "Ver respuestas" durante el cierre para mostrar cuántos ya evaluaron.</div></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+function zoomImg(src){ document.getElementById('lightboxImg').src=src; document.getElementById('lightbox').style.display='flex'; }
+
+/* checklist persistente */
+document.querySelectorAll('#chk input').forEach((cb,i)=>{
+  cb.checked=localStorage.getItem('fac_chk_'+i)==='1';
+  cb.parentNode.classList.toggle('opacity-50',cb.checked);
+  cb.addEventListener('change',()=>{localStorage.setItem('fac_chk_'+i,cb.checked?'1':'0');cb.parentNode.classList.toggle('opacity-50',cb.checked);});
+});
+
+/* pasos de construcción */
+const build=[
+  ['Crea el formulario (Forms)','Abre <b>forms.office.com</b> → <b>+ Nuevo formulario</b> (en blanco). Título: <b>Solicitud de requerimiento</b>.','paso5.png'],
+  ['Agrega los campos','<b>+ Agregar nuevo</b> por cada pregunta: <b>Nombre del solicitante</b> (Texto), <b>Correo del solicitante</b> (Texto), <b>Tipo de requerimiento</b> (Opción), <b>Descripción</b> (Párrafo, no obligatoria), <b>Fecha requerida</b> (Fecha).','paso6.png'],
+  ['Entra y ubícate (Power Automate)','Abre <b>make.powerautomate.com</b> con <b>@cesde.edu.co</b>. Arriba a la derecha confirma el <b>entorno</b> de CESDE. Menú izquierdo: Inicio · Crear · Mis flujos · Plantillas · Soluciones.','paso1.png'],
+  ['Crear el flujo y nombrarlo','Menú izquierdo → <b>+ Crear</b> → tarjeta <b>Flujo de nube automatizado</b>. En la ventana, en <i>Nombre de flujo</i> escribe <i>Solicitud de requerimientos</i>.','paso2.png'],
+  ['Elegir el disparador (Forms)','En la misma ventana, en <i>Elija el desencadenador</i> busca <b>Forms</b> y selecciona <b>“Cuando se envía una respuesta nueva” (Microsoft Forms)</b> (queda con chulo azul) → <b>Crear</b>.','paso3.png'],
+  ['Entrar al editor','Se abre el editor con la tarjeta del disparador. Mostrará <b>“⚠ Parámetros no válidos”</b> hasta que elijas el formulario (siguiente paso). Es normal.','paso4.png'],
+  ['Conectar el formulario','Clic en la tarjeta <b>“Cuando se envía una respuesta nueva”</b> → campo <b>Id. del formulario</b> → selecciona tu formulario. Desaparece el aviso.','paso7.png'],
+  ['Obtener los detalles','Botón <b>+</b> → <b>Agregar una acción</b> → busca <b>Forms</b> → <b>“Obtener los detalles de la respuesta”</b>. En <i>Id. del formulario</i> el mismo; en <i>Id. de respuesta</i> usa el dinámico <b>“Id. de respuesta”</b>. <span class="text-rose-600 font-semibold">Sin este paso no tendrás los campos del formulario.</span>','paso8.png'],
+  ['Pedir la aprobación','<b>+</b> → <b>Agregar una acción</b> → <b>Approvals</b> → <b>“Iniciar y esperar una aprobación”</b>. Tipo: <b>Aprobar/Rechazar – Primero en responder</b>. Título: <i>Nueva solicitud de</i> + nombre dinámico. <i>Asignado a:</i> tu correo. Detalles: Tipo, Descripción, Fecha.','paso9.png'],
+  ['Agregar la Condición','<b>+</b> → <b>Agregar una acción</b> → <b>Condición</b> (Control). Izquierda: dinámico <b>Resultado</b>; operador <b>es igual a</b>; valor <b>Approve</b>. Se crean ramas <b>verdadero</b> y <b>falso</b>.','paso10.png'],
+  ['Rama aprobado: fila en Excel','En <b>True</b> → <b>+</b> → <b>Excel Online (Business) → Agregar una fila a una tabla</b>. Archivo <i>Registro_Requerimientos.xlsx</i>, Tabla <i>Tabla1</i>; columnas con ⚡; Estado=<b>Aprobado</b>.','paso11.png'],
+  ['Rama aprobado: correo','Debajo, en <b>True</b> → <b>Outlook → Enviar un correo (V2)</b>. En <b>A</b> usa la <b>ruedita ⚙ → valor personalizado → ⚡ Correo del solicitante</b>. Asunto: <i>Tu solicitud fue aprobada</i>.','paso12.png'],
+  ['Rama rechazado (False)','En <b>False</b>: repite <b>Agregar fila</b> (Estado=<b>Rechazado</b>) + <b>Enviar correo</b> (asunto <i>Tu solicitud fue rechazada</i>).','paso13.png'],
+  ['Guardar y PROBAR','Arriba a la derecha <b>Guardar</b> → <b>Probar → Manualmente → Guardar y probar</b>. Llena el Form, aprueba/rechaza y observa el correo y la fila en Excel. 🎉','paso14.png'],
+];
+const bs=document.getElementById('buildSteps');
+build.forEach((s,i)=>{
+  const d=document.createElement('div');
+  d.className='flex gap-3.5';
+  d.innerHTML=`<div class="shrink-0 w-9 h-9 rounded-lg bg-brand-600 text-white font-extrabold flex items-center justify-center">${i+1}</div>
+    <div class="flex-1"><h4 class="font-bold text-[15.5px]">${s[0]}</h4><p class="text-[14px] text-slate-600 mt-0.5">${s[1]}</p>
+      <img src="capturas/${s[2]||'x'}" alt="Captura: ${s[0]}" loading="lazy" onerror="this.style.display='none'" onclick="zoomImg(this.src)" class="mt-2 w-full max-w-md rounded-lg ring-1 ring-slate-200 cursor-zoom-in">
+    </div>`;
+  bs.appendChild(d);
+});
+
+/* agenda */
+const ag=[
+  ['0:00','<b>Punto de partida.</b> Bienvenida + “citizen developer” + abren el QR (Bloque 1).','15 min'],
+  ['0:15','<b>El concepto en vivo.</b> Calculadora, clasificador y simulador del microsite.','25 min'],
+  ['0:40','<b>El mapa (BPMN).</b> AS-IS vs TO-BE interactivo. Evento, tarea, compuerta.','20 min'],
+  ['1:00','<b>Demo guiada del flujo.</b> Lo construyes proyectando; ellos siguen los pasos.','55 min'],
+  ['1:55','<b>Pausa.</b>','10 min'],
+  ['2:05','<b>Prueba de fuego.</b> Envían el Form, aprueban/rechazan, ven el correo y la fila aparecer.','35 min'],
+  ['2:40','<b>Cierre.</b> Memorias + evaluación del microsite + constancias.','20 min'],
+];
+const agB=document.getElementById('agenda');
+ag.forEach(a=>{
+  const d=document.createElement('div');
+  d.className='flex items-center gap-3 py-2.5';
+  d.innerHTML=`<div class="shrink-0 w-16 font-extrabold text-brand-700 text-sm">${a[0]}</div><div class="flex-1 text-[14px]">${a[1]}</div><div class="shrink-0 text-[12px] text-slate-400">${a[2]}</div>`;
+  agB.appendChild(d);
+});
+
+/* QR */
+function genQR(){
+  const u=document.getElementById('urlIn').value.trim();
+  if(!u){alert('Pega la URL de Vercel');return;}
+  document.getElementById('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=440x440&data='+encodeURIComponent(u);
+  document.getElementById('qrUrl').textContent=u;
+  const box=document.getElementById('qrBox'); box.classList.remove('hidden'); box.classList.add('flex');
+  localStorage.setItem('fac_url',u);
+}
+const savedU=localStorage.getItem('fac_url');
+if(savedU){document.getElementById('urlIn').value=savedU;genQR();}
+
+/* ===== Panel de resultados (asistencia + evaluación) ===== */
+const _resKeyEl=document.getElementById('resKey');
+if(localStorage.getItem('res_key')) _resKeyEl.value=localStorage.getItem('res_key');
+function resMsg(txt,tipo){
+  const m=document.getElementById('resMsg'); m.className='mt-3 text-sm rounded-lg px-3 py-2 font-semibold '+(tipo==='err'?'bg-rose-50 text-rose-700':tipo==='warn'?'bg-amber-50 text-amber-800':'bg-slate-100 text-slate-600');
+  m.textContent=txt; m.classList.remove('hidden');
+}
+function escH(v){ return (v==null?'':String(v)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function cargarResultados(){
+  const key=_resKeyEl.value.trim();
+  if(!key){ resMsg('Escribe la clave de administrador.','warn'); return; }
+  localStorage.setItem('res_key',key);
+  resMsg('Cargando…','info');
+  fetch('/api/resultados?key='+encodeURIComponent(key))
+    .then(r=>{ if(r.status===401) throw new Error('Clave incorrecta.'); if(!r.ok) throw new Error('Error '+r.status+' (¿estás en el sitio de Vercel?)'); return r.json(); })
+    .then(d=>{ document.getElementById('resMsg').classList.add('hidden'); renderResultados(d); })
+    .catch(e=>{
+      let msg=e.message;
+      if(location.protocol==='file:') msg='Estás abriendo el archivo local (file://). El panel solo funciona en el sitio publicado en Vercel, o corriendo "vercel dev".';
+      else if(e.message==='Failed to fetch') msg='No se pudo conectar con /api/resultados. ¿Ya desplegaste en Vercel y configuraste MONGODB_URI y ADMIN_KEY (y redeploy)?';
+      resMsg(msg,'err');
+    });
+}
+function descargarCsvRes(){
+  const key=_resKeyEl.value.trim();
+  if(!key){ resMsg('Escribe la clave primero.','warn'); return; }
+  localStorage.setItem('res_key',key);
+  window.open('/api/resultados?key='+encodeURIComponent(key)+'&format=csv','_blank');
+}
+function resCard(label,val){
+  return `<div class="rounded-xl bg-brand-50 ring-1 ring-brand-100 p-3 text-center"><div class="text-[11px] font-bold text-slate-400 uppercase">${label}</div><div class="font-display font-extrabold text-2xl text-brand-700">${val}</div></div>`;
+}
+function renderResultados(d){
+  const sum=document.getElementById('resSummary'); sum.classList.remove('hidden');
+  const p=d.promedios||{};
+  sum.innerHTML=resCard('Respuestas',d.total||0)+resCard('Claridad',p.claridad||'—')+resCard('Utilidad',p.utilidad||'—')+resCard('Recomienda',p.recomienda||'—');
+  const wrap=document.getElementById('resTableWrap'); wrap.classList.remove('hidden');
+  const regs=d.registros||[];
+  if(!regs.length){ wrap.innerHTML='<p class="text-sm text-slate-400 text-center py-6">Aún no hay respuestas.</p>'; return; }
+  const fechaFmt=f=>{ try{ return new Date(f).toLocaleString('es-CO',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}catch(e){return '';} };
+  const rows=regs.map(r=>{ const ev=r.evaluacion||{}; return `<tr>
+    <td class="border border-slate-200 px-2 py-1.5 whitespace-nowrap">${escH(r.nombre)}</td>
+    <td class="border border-slate-200 px-2 py-1.5">${escH(r.programa)}</td>
+    <td class="border border-slate-200 px-2 py-1.5 whitespace-nowrap">${escH(r.jornada)}</td>
+    <td class="border border-slate-200 px-2 py-1.5 text-center">${ev.claridad||''}</td>
+    <td class="border border-slate-200 px-2 py-1.5 text-center">${ev.utilidad||''}</td>
+    <td class="border border-slate-200 px-2 py-1.5 text-center">${ev.recomienda||''}</td>
+    <td class="border border-slate-200 px-2 py-1.5">${escH(r.gusto||'')}</td>
+    <td class="border border-slate-200 px-2 py-1.5">${escH(r.comentario||'')}</td>
+    <td class="border border-slate-200 px-2 py-1.5 whitespace-nowrap text-slate-400">${fechaFmt(r.createdAt)}</td>
+  </tr>`; }).join('');
+  wrap.innerHTML=`<table class="w-full text-[12.5px] border-collapse">
+    <thead><tr class="bg-brand-50 text-brand-800">
+      <th class="border border-slate-200 px-2 py-1.5 text-left">Nombre</th>
+      <th class="border border-slate-200 px-2 py-1.5 text-left">Programa</th>
+      <th class="border border-slate-200 px-2 py-1.5 text-left">Jornada</th>
+      <th class="border border-slate-200 px-2 py-1.5">Clar.</th>
+      <th class="border border-slate-200 px-2 py-1.5">Útil</th>
+      <th class="border border-slate-200 px-2 py-1.5">Recom.</th>
+      <th class="border border-slate-200 px-2 py-1.5 text-left">Lo que gustó</th>
+      <th class="border border-slate-200 px-2 py-1.5 text-left">Comentario</th>
+      <th class="border border-slate-200 px-2 py-1.5 text-left">Fecha</th>
+    </tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+/* scrollspy simple */
+const links=[...document.querySelectorAll('.toc-link')];
+const secs=links.map(l=>document.querySelector(l.getAttribute('href')));
+addEventListener('scroll',()=>{
+  let cur=secs.length-1;
+  for(let i=0;i<secs.length;i++){ if(secs[i].getBoundingClientRect().top>120){cur=i-1;break;} }
+  links.forEach((l,i)=>l.classList.toggle('active',i===Math.max(0,cur)));
+},{passive:true});
+
+lucide.createIcons();
+</script>
+</body>
+</html>

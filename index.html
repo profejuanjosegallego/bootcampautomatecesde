@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#1542c4" />
+<title>Bootcamp Power Automate · CESDE</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<meta name="description" content="Bootcamp de Automatización Administrativa de CESDE: aprende a automatizar procesos con Microsoft Power Automate. Manual vs. automatizado, BPMN interactivo y tu primer flujo paso a paso, desde el celular." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Bootcamp Power Automate · CESDE" />
+<meta property="og:description" content="De hacerlo a mano a que lo haga el flujo. Tu primera automatización con Power Automate, sin programar." />
+<meta property="og:image" content="foto.png" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config={theme:{extend:{
+    fontFamily:{sans:['"Plus Jakarta Sans"','system-ui','sans-serif'],display:['Sora','system-ui','sans-serif']},
+    colors:{brand:{50:'#eef4ff',100:'#d9e6ff',200:'#b9d2ff',300:'#8ab4ff',400:'#5a8fff',500:'#2f6bff',600:'#1a54e8',700:'#1542c4',800:'#163a9e',900:'#15327d',950:'#0f2152'},ink:'#0b1530'}
+  }}}
+</script>
+<style>
+  *{-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0}
+  .no-sb::-webkit-scrollbar{display:none}.no-sb{scrollbar-width:none}
+  [data-lucide]{width:1em;height:1em}
+  /* DECK */
+  .deck{position:fixed;inset:0;overflow:hidden;background:#f1f5fb}
+  .track{display:flex;height:100%;transition:transform .55s cubic-bezier(.45,0,.15,1)}
+  .slide{flex:0 0 100%;width:100vw;height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+  .slide-inner{min-height:100%;max-width:720px;margin:0 auto;padding:32px 20px 110px;display:flex;flex-direction:column;justify-content:center}
+  .acc{max-height:0;overflow:hidden;transition:max-height .4s ease}.acc.open{max-height:1600px}
+  .star.on svg{fill:#f59e0b;color:#f59e0b}
+  .fade{animation:fade .5s ease both}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .pulse{animation:pl 1s ease infinite}@keyframes pl{0%,100%{opacity:1}50%{opacity:.45}}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+  .dot{transition:.3s}
+</style>
+</head>
+<body class="font-sans text-ink antialiased">
+
+<canvas id="confetti"></canvas>
+<div id="lightbox" class="hidden fixed inset-0 z-[70] bg-black/85 items-center justify-center p-4 cursor-zoom-out" onclick="this.classList.add('hidden');this.classList.remove('flex')"><img id="lightboxImg" class="max-w-full max-h-full rounded-lg shadow-2xl" alt="captura"></div>
+
+<div id="celebrate" class="hidden fixed inset-0 z-[65] bg-brand-950/80 backdrop-blur items-center justify-center p-6" onclick="if(event.target===this)hideCelebrate()">
+  <div class="bg-white rounded-3xl p-7 max-w-sm text-center shadow-2xl fade">
+    <div class="text-5xl text-brand-600 flex justify-center"><i data-lucide="party-popper"></i></div>
+    <h3 class="font-display font-extrabold text-2xl mt-3">¡Felicitaciones! 🎉</h3>
+    <p class="text-slate-600 mt-2 text-[15px]">Construiste tu <b>primer flujo automatizado</b> en Power Automate, de principio a fin. Pasaste de hacerlo a mano… <b>a que lo haga el flujo</b>. 🙌</p>
+    <p class="text-slate-500 text-sm mt-2">Desde hoy eres oficialmente un <b class="text-brand-600">citizen developer</b>.</p>
+    <button onclick="hideCelebrate()" class="mt-5 w-full bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl py-3 transition">¡Seguir! <i data-lucide="rocket" class="inline align-middle"></i></button>
+  </div>
+</div>
+
+<div class="deck">
+  <div class="track" id="track">
+
+    <!-- ============ SLIDE 0 · PORTADA ============ -->
+    <section class="slide bg-gradient-to-br from-brand-700 via-brand-800 to-brand-950 text-white">
+      <div class="slide-inner text-center">
+        <div class="fade">
+          <span class="inline-flex items-center gap-2 text-xs font-bold tracking-wide bg-white/10 ring-1 ring-white/20 rounded-full px-3 py-1.5 mx-auto"><i data-lucide="workflow"></i> BOOTCAMP DE AUTOMATIZACIÓN · CESDE</span>
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl leading-tight mt-6">De hacerlo a mano<br>a que lo haga <span class="text-sky-300">el flujo</span></h1>
+          <p class="mt-4 text-white/85 text-lg max-w-md mx-auto">Tu primera automatización con Power Automate. Sin programar, desde tu cuenta institucional.</p>
+          <button onclick="next()" class="mt-8 inline-flex items-center gap-2 bg-white text-brand-700 font-bold rounded-xl px-7 py-4 text-lg active:scale-95 transition shadow-lg">Comenzar <i data-lucide="arrow-right"></i></button>
+          <p class="mt-6 text-white/60 text-sm flex items-center justify-center gap-2"><i data-lucide="hand"></i> Desliza o usa los botones de abajo</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE · PRESENTACIÓN ============ -->
+    <section class="slide bg-white">
+      <div class="slide-inner">
+        <p class="text-xs font-extrabold tracking-widest text-brand-600 uppercase">¿Quién les habla?</p>
+        <div class="flex items-center gap-4 mt-4">
+          <img src="foto.png" alt="Juan José Gallego Mesa" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover ring-4 ring-brand-100 shadow-md shrink-0" />
+          <div>
+            <h2 class="font-display font-extrabold text-2xl leading-tight">Juan José<br>Gallego Mesa</h2>
+            <p class="text-brand-600 font-semibold text-sm mt-1">Su facilitador de hoy</p>
+          </div>
+        </div>
+
+        <p class="text-slate-600 mt-5 text-[15.5px] leading-relaxed">
+          Ingeniero electrónico y de telecomunicaciones y magíster en Gestión de la Innovación Tecnológica… pero tranquilos, hoy <b>no vengo a hablar de fórmulas</b>. 😄
+        </p>
+        <p class="text-slate-600 mt-3 text-[15.5px] leading-relaxed">
+          Llevo más de <b>10 años enseñando</b> (y aprendiendo) con estudiantes como ustedes, convencido de una idea: el conocimiento sirve cuando <b>sale del salón y resuelve problemas reales</b> de la empresa. Hoy les voy a demostrar que automatizar <b>no es cosa de ingenieros</b>: es una herramienta que ustedes pueden usar desde ya.
+        </p>
+
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="inline-flex items-center gap-1.5 bg-brand-50 text-brand-700 ring-1 ring-brand-100 rounded-full px-3 py-1.5 text-[13px] font-semibold"><i data-lucide="graduation-cap"></i> Docente · CESDE e ITM</span>
+          <span class="inline-flex items-center gap-1.5 bg-brand-50 text-brand-700 ring-1 ring-brand-100 rounded-full px-3 py-1.5 text-[13px] font-semibold"><i data-lucide="flask-conical"></i> Investigador & consultor tech · BID</span>
+          <span class="inline-flex items-center gap-1.5 bg-brand-50 text-brand-700 ring-1 ring-brand-100 rounded-full px-3 py-1.5 text-[13px] font-semibold"><i data-lucide="award"></i> Especialista en proyectos</span>
+          <span class="inline-flex items-center gap-1.5 bg-brand-50 text-brand-700 ring-1 ring-brand-100 rounded-full px-3 py-1.5 text-[13px] font-semibold"><i data-lucide="link-2"></i> Academia + empresa</span>
+        </div>
+
+        <button onclick="next()" class="mt-7 inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl px-6 py-3.5 active:scale-95 transition self-start"><i data-lucide="rocket"></i> ¡Empecemos!</button>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 1 · CONCEPTO ============ -->
+    <section class="slide bg-white">
+      <div class="slide-inner">
+        <p class="text-xs font-extrabold tracking-widest text-brand-600 uppercase">Bloque 1 · El concepto</p>
+        <h2 class="font-display font-extrabold text-3xl mt-2">¿Qué es <span class="text-brand-600">automatizar</span>?</h2>
+        <p class="text-slate-600 mt-4 text-lg">Es lograr que las tareas <b>repetitivas</b> se hagan solas, siempre igual y sin olvidos.</p>
+        <div class="grid gap-3 mt-6">
+          <div class="flex items-center gap-3 bg-rose-50 ring-1 ring-rose-200 rounded-xl p-4"><i data-lucide="x" class="text-rose-500 text-xl"></i><span><b>No es</b> programar, ni reemplazar tu trabajo.</span></div>
+          <div class="flex items-center gap-3 bg-emerald-50 ring-1 ring-emerald-200 rounded-xl p-4"><i data-lucide="check" class="text-emerald-600 text-xl"></i><span><b>Sí es</b> quitarte lo aburrido y repetitivo para que rindas más.</span></div>
+        </div>
+        <p class="text-slate-500 mt-6">Vamos a entenderlo <b>haciéndolo</b> con 3 ejercicios. <i data-lucide="arrow-right" class="inline align-middle text-brand-500"></i></p>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 2 · EJERCICIO 1 CALCULADORA ============ -->
+    <section class="slide bg-slate-50">
+      <div class="slide-inner">
+        <div class="flex items-center gap-2 text-brand-700 font-bold text-sm"><i data-lucide="calculator"></i> EJERCICIO 1 · ¿CUÁNTO TIEMPO SE VA?</div>
+        <h2 class="font-display font-extrabold text-2xl mt-1">Llena TODOS los casos</h2>
+        <p class="text-slate-500 mt-2 text-[15px]">Los <b>minutos</b> ya van sugeridos. Tú pones, en cada tarea, cuántas <b>veces por semana</b> crees que se hace. <b class="text-brand-600">Hay que completarlas todas.</b> 😏</p>
+
+        <div class="bg-white ring-1 ring-slate-200 rounded-2xl p-4 mt-5 shadow-sm">
+          <div id="calcRows" class="space-y-2.5"></div>
+
+          <div class="flex items-center justify-between mt-4 rounded-xl bg-slate-50 ring-1 ring-slate-200 px-4 py-3">
+            <span class="text-sm font-semibold text-slate-600">Completados: <span id="calcProg" class="text-brand-700">0/8</span></span>
+            <span class="text-sm font-semibold text-slate-600">Acumulado: <b id="calcLive" class="text-brand-700">0 h/año</b></span>
+          </div>
+
+          <button onclick="calcularTotal()" class="btn-snd w-full mt-3 inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl py-3.5 active:scale-[.99] transition"><i data-lucide="play"></i> Ver el impacto del año</button>
+          <p id="calcWarn" class="hidden text-[13px] text-amber-700 bg-amber-50 ring-1 ring-amber-200 rounded-lg px-3 py-2 mt-2 text-center font-semibold">👀 Te falta llenar algún caso… ¡todos cuentan!</p>
+
+          <div id="calcOut" class="hidden mt-4 rounded-xl bg-brand-50 ring-1 ring-brand-100 p-4 text-center fade">
+            <p class="text-sm text-slate-600">Entre todas esas tareas, a mano se van aprox.</p>
+            <p class="font-display font-extrabold text-4xl text-brand-700 my-1"><span id="calcHoras">0</span> h / año</p>
+            <p class="text-sm text-slate-600">≈ <b id="calcDias">0</b> días laborales completos (de 8 h). Automatizándolas, recuperas casi todo ese tiempo. <i data-lucide="trending-up" class="inline align-middle text-brand-600"></i></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 3 · EJERCICIO 2 CLASIFICADOR ============ -->
+    <section class="slide bg-white">
+      <div class="slide-inner">
+        <div class="flex items-center gap-2 text-brand-700 font-bold text-sm"><i data-lucide="brain"></i> EJERCICIO 2 · ¿SÍ O NO SE PUEDE?</div>
+        <h2 class="font-display font-extrabold text-2xl mt-1">¿Qué SÍ se puede automatizar?</h2>
+        <p class="text-slate-500 mt-2 text-[15px]">No todo se automatiza. Toca tu respuesta… y espera el veredicto. <span class="text-brand-600 font-semibold">Aciertos: <span id="classScore">0</span>/<span id="classTotal">0</span></span></p>
+        <div id="classList" class="mt-4 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 4 · EJERCICIO 3 FACTURA ============ -->
+    <section class="slide bg-slate-50">
+      <div class="slide-inner">
+        <div class="flex items-center gap-2 text-brand-700 font-bold text-sm"><i data-lucide="receipt"></i> EJERCICIO 3 · REGISTRO DE FACTURAS</div>
+        <h2 class="font-display font-extrabold text-2xl mt-1">Hazlo a mano… vs el flujo</h2>
+        <p class="text-slate-500 mt-2 text-[15px]">Registra facturas <b>tú mismo</b> a la izquierda. Luego <b>sube el archivo</b> y mira al flujo registrarlas todas.</p>
+
+        <div class="grid gap-3 mt-5">
+          <!-- MANUAL -->
+          <div class="rounded-2xl p-4 ring-1 ring-rose-200 bg-rose-50">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold flex items-center gap-2"><i data-lucide="hand"></i> TÚ, a mano</h3>
+              <span class="text-[11px] font-bold bg-rose-200 text-rose-800 rounded-full px-2.5 py-1">facturas: <span id="mCount">0</span>/50</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mt-3">
+              <input id="f1" placeholder="N° factura" class="finp rounded-lg border border-rose-200 px-3 py-2.5 text-sm bg-white outline-none focus:border-rose-400">
+              <input id="f2" placeholder="NIT cliente" class="finp rounded-lg border border-rose-200 px-3 py-2.5 text-sm bg-white outline-none focus:border-rose-400">
+              <input id="f3" placeholder="Nombre cliente" class="finp col-span-2 rounded-lg border border-rose-200 px-3 py-2.5 text-sm bg-white outline-none focus:border-rose-400">
+              <input id="f4" placeholder="Valor $" class="finp rounded-lg border border-rose-200 px-3 py-2.5 text-sm bg-white outline-none focus:border-rose-400">
+              <input id="f5" placeholder="Fecha" class="finp rounded-lg border border-rose-200 px-3 py-2.5 text-sm bg-white outline-none focus:border-rose-400">
+            </div>
+            <button onclick="guardarManual()" class="w-full mt-3 inline-flex items-center justify-center gap-2 bg-white ring-1.5 ring-rose-300 text-rose-700 font-bold rounded-xl py-2.5 active:scale-[.99] transition text-sm"><i data-lucide="save"></i> Guardar esta factura</button>
+            <p id="mInfo" class="text-[13px] text-rose-700/80 mt-2 min-h-[18px]">Llena los 5 campos y guarda… una por una. 😮‍💨</p>
+          </div>
+
+          <!-- AUTO -->
+          <div class="rounded-2xl p-4 ring-1 ring-emerald-200 bg-emerald-50">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold flex items-center gap-2"><i data-lucide="zap"></i> EL FLUJO</h3>
+              <span class="text-[11px] font-bold bg-emerald-200 text-emerald-800 rounded-full px-2.5 py-1">automático</span>
+            </div>
+            <p class="text-[12px] text-emerald-800/80 mt-3 mb-2 flex items-start gap-1.5"><i data-lucide="filter" class="mt-0.5 shrink-0"></i><span>El flujo <b>decide solo</b>: registra las normales, manda a <b>aprobación</b> las de más de $2.000.000 y <b>rechaza</b> las inválidas (sin NIT o en $0).</span></p>
+            <div class="h-3 rounded-full bg-emerald-100 overflow-hidden my-2"><i id="aBar" class="block h-full w-0 bg-emerald-500 transition-all"></i></div>
+            <p id="csvName" class="hidden"></p>
+            <p id="aLog" class="text-sm text-emerald-800 min-h-[20px] mb-2">Un clic descarga las facturas e inicia todo el proceso, solito. 👇</p>
+            <button id="aBtn" onclick="procesoAutomatico()" class="btn-snd w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl py-3.5 active:scale-[.99] transition"><i data-lucide="play-circle"></i> Descargar e iniciar el flujo</button>
+            <label class="block text-center text-[12px] text-emerald-700/70 underline underline-offset-2 mt-2 cursor-pointer">o subir mi propio archivo<input type="file" id="csvFile" accept=".csv" class="hidden"></label>
+          </div>
+        </div>
+
+        <!-- HOJA EXCEL QUE SE LLENA SOLA -->
+        <div id="excelWrap" class="hidden mt-4 rounded-xl ring-1 ring-slate-200 bg-white overflow-hidden fade shadow-sm">
+          <div class="flex items-center justify-between bg-emerald-600 text-white px-3 py-2 text-sm font-semibold">
+            <span class="flex items-center gap-2"><i data-lucide="table"></i> Registro_Facturas.xlsx</span>
+            <span id="excelCount" class="text-[12px] bg-white/20 rounded-full px-2 py-0.5 tabular-nums">0/0</span>
+          </div>
+          <div class="overflow-auto max-h-64">
+            <table class="w-full text-[12px]">
+              <thead class="bg-slate-100 text-slate-500 sticky top-0">
+                <tr>
+                  <th class="px-2 py-1.5 text-left font-semibold">#</th>
+                  <th class="px-2 py-1.5 text-left font-semibold">Factura</th>
+                  <th class="px-2 py-1.5 text-left font-semibold">Cliente</th>
+                  <th class="px-2 py-1.5 text-left font-semibold">NIT</th>
+                  <th class="px-2 py-1.5 text-right font-semibold">Valor</th>
+                  <th class="px-2 py-1.5 text-left font-semibold">Fecha</th>
+                  <th class="px-2 py-1.5 text-left font-semibold">Estado</th>
+                </tr>
+              </thead>
+              <tbody id="excelBody"></tbody>
+            </table>
+          </div>
+          <div id="excelStats" class="hidden text-[12px] px-3 py-2.5 bg-slate-50 border-t border-slate-100 flex flex-wrap gap-x-4 gap-y-1 justify-center font-semibold"></div>
+        </div>
+
+        <div id="verdict3" class="hidden mt-4 rounded-2xl bg-brand-600 text-white p-4 text-center text-[15px] font-medium fade"></div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 5 · EJEMPLOS REALES ============ -->
+    <section class="slide bg-white">
+      <div class="slide-inner">
+        <div class="flex items-center gap-2 text-brand-700 font-bold text-sm"><i data-lucide="sparkles"></i> EJEMPLOS REALES</div>
+        <h2 class="font-display font-extrabold text-2xl mt-1">El antes y el después</h2>
+        <p class="text-slate-500 mt-2 text-[15px]">Casos del día a día administrativo. Mira el flujo y compara manual vs automatizado.</p>
+
+        <div id="exTabs" class="flex gap-2 overflow-x-auto no-sb mt-4 pb-1"></div>
+        <div id="exBody" class="mt-3"></div>
+        <div class="mt-3 flex items-start gap-2 bg-brand-50 ring-1 ring-brand-100 rounded-xl p-3 text-[13px] text-slate-600"><i data-lucide="heart-handshake" class="text-brand-600 mt-0.5 shrink-0"></i><span><b>Tranquilos, esto no es para quitar empleos:</b> automatizar libera a las personas de lo repetitivo para que dediquen su tiempo a lo que de verdad aporta —pensar, atender y mejorar—. Ustedes pasan de <i>operar</i> a <i>dirigir</i> el proceso.</span></div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 6 · BPMN ============ -->
+    <section class="slide bg-slate-50">
+      <div class="slide-inner">
+        <p class="text-xs font-extrabold tracking-widest text-brand-600 uppercase">Bloque 2 · El mapa del proceso</p>
+        <h2 class="font-display font-extrabold text-2xl mt-1">BPMN: arma tu primer flujo</h2>
+        <p class="text-slate-500 mt-2 text-[15px]">Antes de construir nada hay que <b>entender el proceso</b>. BPMN es el “idioma” para dibujarlo: con solo 3 figuras se entiende cualquier flujo de trabajo.</p>
+
+        <div class="mt-4 rounded-xl bg-brand-50 ring-1 ring-brand-100 p-4">
+          <p class="text-[12px] font-extrabold tracking-wide text-brand-600 uppercase flex items-center gap-1.5"><i data-lucide="map-pin"></i> La situación</p>
+          <p class="text-[14px] text-slate-700 mt-1.5 leading-relaxed">En cualquier oficina alguien <b>solicita algo</b> —un permiso, un insumo, un certificado—. Esa solicitud debe <b>llegar a un responsable</b>, ser <b>aprobada o rechazada</b>, y luego todos deben <b>quedar enterados</b> y con un <b>registro</b> de lo que pasó (quién, qué y cuándo).</p>
+          <p class="text-[14px] text-slate-700 mt-2 leading-relaxed">Ese es nuestro caso: <i>solicitud, aprobación y trazabilidad</i>. Hoy en muchas oficinas se hace a mano, con papeles y correos sueltos. <b>Tu reto: dibujarlo ya automatizado</b>, poniendo sus pasos en orden.</p>
+        </div>
+
+        <p class="text-[13px] font-semibold text-slate-500 mt-4 mb-2">Las 3 figuras del BPMN:</p>
+        <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-slate-600">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-emerald-400 inline-block"></span> <b>Evento</b> = inicio/fin</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-[3px] bg-brand-400 inline-block"></span> <b>Tarea</b> = acción</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rotate-45 bg-amber-400 inline-block"></span> <b>Compuerta</b> = decisión</span>
+        </div>
+
+        <p class="text-[13px] font-semibold text-slate-500 mt-5 mb-2 flex items-center gap-1.5"><i data-lucide="hand-pointer"></i> Toca los pasos en el orden correcto:</p>
+        <div id="orderTray" class="flex flex-wrap gap-2 min-h-[54px] p-2 rounded-xl bg-slate-100 ring-1 ring-slate-200 items-center"></div>
+
+        <p class="text-[13px] font-semibold text-slate-500 mt-4 mb-2 flex items-center gap-1.5"><i data-lucide="list-ordered"></i> Tu flujo:</p>
+        <div id="orderSeq" class="space-y-1"></div>
+
+        <div id="orderMsg" class="hidden mt-3 rounded-xl p-3 text-sm text-center font-semibold"></div>
+
+        <div class="flex gap-2.5 mt-4">
+          <button onclick="verificarOrden()" class="flex-1 inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl py-3 transition"><i data-lucide="check-check"></i> Verificar mi flujo</button>
+          <button onclick="reiniciarOrden()" class="inline-flex items-center justify-center gap-2 bg-white ring-1 ring-slate-300 text-slate-600 font-bold rounded-xl py-3 px-4 transition" title="Reiniciar"><i data-lucide="rotate-ccw"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 7 · EL RETO ============ -->
+    <section class="slide bg-white">
+      <div class="slide-inner">
+        <p class="text-xs font-extrabold tracking-widest text-brand-600 uppercase">Bloque 3 · Manos a la obra</p>
+        <h2 class="font-display font-extrabold text-2xl mt-1">Construye tu primer flujo</h2>
+        <p class="text-slate-500 mt-2 text-[15px]">Llegó el momento de la verdad: dejas de mirar y empiezas a <b>crear</b>.</p>
+
+        <div class="mt-4 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 text-white p-4">
+          <p class="text-[12px] font-extrabold tracking-wide text-sky-200 uppercase flex items-center gap-1.5"><i data-lucide="rocket"></i> Tu misión</p>
+          <p class="text-[14.5px] mt-1.5 leading-relaxed">Vas a construir, con tus propias manos, un <b>asistente digital</b> que recibe una solicitud, le pide <b>aprobación al jefe con un clic</b>, avisa por <b>correo</b> y deja todo <b>registrado en Excel</b>… sin que nadie tenga que hacerlo a mano. Lo que hoy toma días, tú lo vas a montar en minutos.</p>
+          <div class="flex flex-wrap items-center gap-1.5 mt-3 text-[12px] font-semibold">
+            <span class="bg-white/15 rounded-lg px-2.5 py-1.5 inline-flex items-center gap-1"><i data-lucide="clipboard-list"></i> Formulario</span>
+            <i data-lucide="arrow-right" class="text-sky-200"></i>
+            <span class="bg-white/15 rounded-lg px-2.5 py-1.5 inline-flex items-center gap-1"><i data-lucide="user-check"></i> Aprobación</span>
+            <i data-lucide="arrow-right" class="text-sky-200"></i>
+            <span class="bg-white/15 rounded-lg px-2.5 py-1.5 inline-flex items-center gap-1"><i data-lucide="mail"></i> Correo</span>
+            <i data-lucide="plus" class="text-sky-200"></i>
+            <span class="bg-white/15 rounded-lg px-2.5 py-1.5 inline-flex items-center gap-1"><i data-lucide="table"></i> Excel</span>
+          </div>
+        </div>
+
+        <p class="text-slate-500 mt-4 text-[14px]">Sigue los pasos y <b>marca cada uno</b> que completes; tu avance se guarda en este teléfono.</p>
+        <div class="flex items-start gap-2.5 bg-brand-50 ring-1 ring-brand-100 rounded-xl p-3.5 mt-3 text-[13px] text-slate-600"><i data-lucide="link" class="text-brand-600 mt-0.5"></i><div>En <b>make.powerautomate.com</b> con tu correo <b>@cesde.edu.co</b>.</div></div>
+
+        <div id="wizard" class="mt-4">
+          <div class="flex items-center justify-between mb-2">
+            <span id="wizCount" class="text-sm font-extrabold text-brand-700">Paso 1 de 15</span>
+            <span id="wizDone" class="text-[12px] font-semibold text-slate-400">0 completados</span>
+          </div>
+          <div class="h-2.5 rounded-full bg-slate-200 overflow-hidden mb-4"><i id="wizBar" class="block h-full bg-brand-600 transition-all" style="width:0%"></i></div>
+
+          <div id="wizCard" class="rounded-2xl ring-1 ring-slate-200 bg-white p-5 shadow-sm"></div>
+
+          <div class="flex gap-2.5 mt-3">
+            <button id="wizPrev" onclick="wizPrev()" class="inline-flex items-center justify-center gap-2 bg-white ring-1 ring-slate-300 text-slate-600 font-bold rounded-xl py-3 px-4 transition"><i data-lucide="chevron-left"></i> Anterior</button>
+            <button id="wizNext" onclick="wizNext()" class="flex-1 inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl py-3 transition">Siguiente <i data-lucide="chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 8 · MEMORIAS ============ -->
+    <section class="slide bg-slate-50">
+      <div class="slide-inner">
+        <p class="text-xs font-extrabold tracking-widest text-brand-600 uppercase">Bloque 4 · Para llevar</p>
+        <h2 class="font-display font-extrabold text-2xl mt-1">Mis memorias</h2>
+        <p class="text-slate-500 mt-2 text-[15px]">Anota lo que no quieres olvidar. Se guarda en tu teléfono.</p>
+        <div class="space-y-4 mt-4">
+          <div><label class="flex items-center gap-2 text-sm font-semibold mb-1.5"><i data-lucide="lightbulb" class="text-brand-600"></i> Lo más importante que aprendí</label><textarea id="memo1" rows="2" class="w-full rounded-xl border border-slate-200 px-3.5 py-3 text-[15px] focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none" placeholder="Ej: automatizar no es programar…"></textarea></div>
+          <div><label class="flex items-center gap-2 text-sm font-semibold mb-1.5"><i data-lucide="settings-2" class="text-brand-600"></i> Un proceso que voy a automatizar</label><textarea id="memo2" rows="2" class="w-full rounded-xl border border-slate-200 px-3.5 py-3 text-[15px] focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none" placeholder="Ej: el registro de solicitudes…"></textarea></div>
+          <div><label class="flex items-center gap-2 text-sm font-semibold mb-1.5"><i data-lucide="help-circle" class="text-brand-600"></i> Una duda que quiero resolver</label><textarea id="memo3" rows="2" class="w-full rounded-xl border border-slate-200 px-3.5 py-3 text-[15px] focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none" placeholder="Ej: ¿cómo conecto con SharePoint?"></textarea></div>
+        </div>
+        <p id="memoSaved" class="hidden items-center gap-1.5 text-sm font-semibold text-emerald-600 mt-3"><i data-lucide="check"></i> Guardado</p>
+        <div class="flex gap-2.5 mt-3">
+          <button onclick="saveMemo()" class="btn-snd flex-1 inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl py-3 transition"><i data-lucide="save"></i> Guardar</button>
+          <button onclick="downloadMemo()" class="flex-1 inline-flex items-center justify-center gap-2 bg-white ring-1.5 ring-brand-600 text-brand-700 font-bold rounded-xl py-3 transition"><i data-lucide="download"></i> Descargar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 9 · EVALUACIÓN ============ -->
+    <section class="slide bg-white">
+      <div class="slide-inner">
+        <p class="text-xs font-extrabold tracking-widest text-brand-600 uppercase">Bloque 5 · Tu opinión cuenta</p>
+        <h2 class="font-display font-extrabold text-2xl mt-1">Asistencia y evaluación</h2>
+        <p class="text-slate-500 mt-2 text-[15px]">Registra tu asistencia y califícanos. Toma 1 minuto.</p>
+        <form id="evalForm" class="mt-4 space-y-5">
+          <div><label class="block text-sm font-semibold mb-1.5">Nombre completo <span class="text-brand-600">*</span></label><input type="text" name="nombre" required placeholder="Tu nombre y apellido" class="w-full rounded-xl border border-slate-200 px-3.5 py-3 text-[15px] focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none"></div>
+          <div><label class="block text-sm font-semibold mb-1.5">Programa <span class="text-brand-600">*</span></label>
+            <select name="programa" required class="w-full rounded-xl border border-slate-200 px-3.5 py-3 text-[15px] bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none">
+              <option value="">Selecciona…</option><option>Auxiliar Administrativo</option><option>Auxiliar en Talento Humano</option><option>Auxiliar en Enfermería</option><option>Auxiliar Contable y Financiero</option><option>Docente / Coordinador</option><option>Otro</option>
+            </select></div>
+          <div><label class="block text-sm font-semibold mb-1.5">Jornada <span class="text-brand-600">*</span></label>
+            <div class="grid grid-cols-2 gap-2.5" data-seg="jornada">
+              <label class="seg-opt cursor-pointer text-center text-sm font-semibold rounded-xl border border-slate-200 py-3"><input type="radio" name="jornada" value="8-11" class="sr-only" required> 8:00 – 11:00</label>
+              <label class="seg-opt cursor-pointer text-center text-sm font-semibold rounded-xl border border-slate-200 py-3"><input type="radio" name="jornada" value="11-2" class="sr-only"> 11:00 – 2:00</label>
+            </div></div>
+          <div><label class="block text-sm font-semibold mb-1.5">Correo institucional (opcional)</label><input type="email" name="correo" placeholder="tunombre@cesde.edu.co" class="w-full rounded-xl border border-slate-200 px-3.5 py-3 text-[15px] focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none"></div>
+          <hr class="border-slate-100">
+          <div><label class="block text-sm font-semibold mb-2">¿Qué tan clara estuvo la explicación? <span class="text-brand-600">*</span></label><div class="stars flex gap-1.5 text-3xl text-slate-300" data-star="claridad"></div></div>
+          <div><label class="block text-sm font-semibold mb-2">¿Qué tan útil para tu carrera? <span class="text-brand-600">*</span></label><div class="stars flex gap-1.5 text-3xl text-slate-300" data-star="utilidad"></div></div>
+          <div><label class="block text-sm font-semibold mb-2">¿Recomendarías este bootcamp? <span class="text-brand-600">*</span></label><div class="stars flex gap-1.5 text-3xl text-slate-300" data-star="recomienda"></div></div>
+          <div><label class="block text-sm font-semibold mb-1.5">Lo que más me gustó</label><textarea name="gusto" rows="2" class="w-full rounded-xl border border-slate-200 px-3.5 py-3 text-[15px] focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none" placeholder="Cuéntanos…"></textarea></div>
+          <div><label class="block text-sm font-semibold mb-1.5">Algo que mejorarías o un comentario</label><textarea name="comentario" rows="2" class="w-full rounded-xl border border-slate-200 px-3.5 py-3 text-[15px] focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none" placeholder="Tu sugerencia…"></textarea></div>
+          <input type="hidden" name="claridad"><input type="hidden" name="utilidad"><input type="hidden" name="recomienda">
+          <button type="submit" id="submitBtn" class="w-full inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl py-4 active:scale-[.99] transition"><i data-lucide="send"></i> Enviar mi registro</button>
+          <div id="formMsg" class="hidden rounded-xl p-3.5 text-sm text-center font-semibold"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 10 · CIERRE ============ -->
+    <section class="slide bg-gradient-to-br from-brand-700 via-brand-800 to-brand-950 text-white">
+      <div class="slide-inner text-center">
+        <i data-lucide="party-popper" class="text-5xl text-sky-300 mx-auto"></i>
+        <h2 class="font-display font-extrabold text-3xl mt-4">¡Lo lograste!</h2>
+        <p class="mt-3 text-white/85 text-lg max-w-md mx-auto">Hoy pasaste de hacerlo a mano a entender cómo hacer que el flujo lo haga por ti.</p>
+        <p class="italic text-white/75 text-sm max-w-lg mx-auto mt-6">«La automatización es una habilidad transversal que te permite aportar valor desde el primer día.»</p>
+        <p class="text-[13px] text-white/70 mt-6"><b class="text-sky-300">CESDE S.A.S.</b> · Facilitador: Juan José Gallego Mesa · 2026</p>
+        <button onclick="go(10)" class="mt-6 inline-flex items-center gap-2 bg-white text-brand-700 font-bold rounded-xl px-6 py-3 active:scale-95 transition"><i data-lucide="send"></i> Volver a la evaluación</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ============ BARRA DE NAVEGACIÓN ============ -->
+<nav class="fixed bottom-0 inset-x-0 z-50 bg-white/90 backdrop-blur border-t border-slate-200">
+  <div class="max-w-720 mx-auto flex items-center gap-3 px-4 py-2.5" style="max-width:720px">
+    <button onclick="prev()" id="prevBtn" class="shrink-0 w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center active:scale-90 transition"><i data-lucide="chevron-left"></i></button>
+    <div id="dots" class="flex-1 flex items-center justify-center gap-1.5 flex-wrap"></div>
+    <span id="counter" class="shrink-0 text-xs font-bold text-slate-400 tabular-nums">1/11</span>
+    <button onclick="toggleMute()" id="muteBtn" class="shrink-0 w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center active:scale-90 transition"><i data-lucide="volume-2"></i></button>
+    <button onclick="next()" id="nextBtn" class="shrink-0 w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center active:scale-90 transition"><i data-lucide="chevron-right"></i></button>
+  </div>
+</nav>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+function icons(){ if(window.lucide) lucide.createIcons(); }
+function zoomImg(src){ const lb=document.getElementById('lightbox'); document.getElementById('lightboxImg').src=src; lb.classList.remove('hidden'); lb.classList.add('flex'); }
+
+/* ===================== SONIDO ===================== */
+const Sound={
+  ctx:null, muted: localStorage.getItem('muted')==='1',
+  init(){ try{ if(!this.ctx) this.ctx=new (window.AudioContext||window.webkitAudioContext)(); if(this.ctx.state==='suspended') this.ctx.resume(); }catch(e){} },
+  tone(freq,dur=.12,type='sine',vol=.18,when=0){
+    if(this.muted||!this.ctx)return;
+    const t=this.ctx.currentTime+when;
+    const o=this.ctx.createOscillator(), g=this.ctx.createGain();
+    o.type=type; o.frequency.value=freq;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t+dur+.02);
+  },
+  click(){ this.init(); this.tone(440,.05,'triangle',.08); },
+  nav(){ this.init(); this.tone(520,.09,'sine',.07); this.tone(680,.09,'sine',.05,.04); },
+  success(){ this.init(); [523,659,784,1046].forEach((f,i)=>this.tone(f,.18,'triangle',.13,i*.07)); },
+  error(){ this.init(); this.tone(180,.25,'sawtooth',.10); this.tone(120,.3,'sawtooth',.08,.05); },
+  suspense(){ if(this.muted||!this.ctx)return; const t=this.ctx.currentTime; const o=this.ctx.createOscillator(),g=this.ctx.createGain(); o.type='sine'; o.frequency.setValueAtTime(300,t); o.frequency.linearRampToValueAtTime(620,t+1.0); g.gain.setValueAtTime(.06,t); g.gain.linearRampToValueAtTime(.0001,t+1.05); o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t+1.1); },
+  applause(){
+    this.init(); if(this.muted||!this.ctx)return;
+    const ctx=this.ctx, dur=1.8;
+    for(let i=0;i<60;i++){
+      const t=ctx.currentTime+Math.random()*dur;
+      const len=Math.floor(ctx.sampleRate*0.04);
+      const buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
+      for(let j=0;j<len;j++) d[j]=(Math.random()*2-1)*Math.pow(1-j/len,2);
+      const s=ctx.createBufferSource(); s.buffer=buf;
+      const f=ctx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1200+Math.random()*1800;
+      const g=ctx.createGain(); g.gain.value=.06+Math.random()*.05;
+      s.connect(f); f.connect(g); g.connect(ctx.destination); s.start(t);
+    }
+    [659,784,1046,1318].forEach((fr,i)=>this.tone(fr,.3,'triangle',.12,.1+i*.09));
+  }
+};
+function toggleMute(){
+  Sound.muted=!Sound.muted; localStorage.setItem('muted',Sound.muted?'1':'0');
+  document.querySelector('#muteBtn').innerHTML='<i data-lucide="'+(Sound.muted?'volume-x':'volume-2')+'"></i>'; icons();
+  if(!Sound.muted) Sound.click();
+}
+document.addEventListener('pointerdown',()=>Sound.init(),{once:true});
+document.addEventListener('keydown',()=>Sound.init(),{once:true});
+document.addEventListener('click',e=>{ if(e.target.closest('.btn-snd, button')) Sound.click(); },true);
+
+/* ===================== CONFETTI ===================== */
+const cv=document.getElementById('confetti'), cx=cv.getContext('2d');
+function fit(){ cv.width=innerWidth; cv.height=innerHeight; } fit(); addEventListener('resize',fit);
+let parts=[],raf=null;
+function confetti(){
+  const colors=['#1a54e8','#2f6bff','#8ab4ff','#f59e0b','#10b981','#ffffff'];
+  for(let i=0;i<140;i++) parts.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*0.4,vx:(Math.random()-.5)*9,vy:Math.random()*-11-3,g:.28,s:5+Math.random()*7,c:colors[i%colors.length],r:Math.random()*6,vr:(Math.random()-.5)*.4,life:0});
+  if(!raf) loop();
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{ p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life++; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c; cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6); cx.restore(); });
+  parts=parts.filter(p=>p.y<innerHeight+30&&p.life<240);
+  if(parts.length) raf=requestAnimationFrame(loop); else { raf=null; cx.clearRect(0,0,cv.width,cv.height); }
+}
+
+/* ===================== DECK ===================== */
+const track=document.getElementById('track');
+const slides=[...document.querySelectorAll('.slide')];
+const N=slides.length; let cur=0;
+const dotsBox=document.getElementById('dots');
+slides.forEach((_,i)=>{ const d=document.createElement('button'); d.className='dot w-2 h-2 rounded-full bg-slate-300'; d.onclick=()=>go(i); dotsBox.appendChild(d); });
+function render(){
+  track.style.transform='translateX(-'+(cur*100)+'%)';
+  document.getElementById('counter').textContent=(cur+1)+'/'+N;
+  [...dotsBox.children].forEach((d,i)=>{ d.className='dot rounded-full '+(i===cur?'w-5 h-2 bg-brand-600':'w-2 h-2 bg-slate-300'); });
+  document.getElementById('prevBtn').style.opacity=cur===0?'.4':'1';
+  document.getElementById('nextBtn').style.opacity=cur===N-1?'.4':'1';
+  slides[cur].scrollTop=0; icons();
+}
+function go(i){ cur=Math.max(0,Math.min(N-1,i)); Sound.nav(); render(); }
+function next(){ if(cur<N-1) go(cur+1); }
+function prev(){ if(cur>0) go(cur-1); }
+addEventListener('keydown',e=>{ if(e.key==='ArrowRight') next(); if(e.key==='ArrowLeft') prev(); });
+let tsx=0,tsy=0;
+track.addEventListener('touchstart',e=>{ tsx=e.touches[0].clientX; tsy=e.touches[0].clientY; },{passive:true});
+track.addEventListener('touchend',e=>{ const dx=e.changedTouches[0].clientX-tsx, dy=e.changedTouches[0].clientY-tsy; if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6){ dx<0?next():prev(); } },{passive:true});
+if(Sound.muted) document.querySelector('#muteBtn').innerHTML='<i data-lucide="volume-x"></i>';
+
+/* ===================== 1.1 CALCULADORA (todos los casos) ===================== */
+const tareas=[
+  {t:'Pasar solicitudes/datos a Excel a mano',min:8,sug:25},
+  {t:'Enviar correos de confirmación uno por uno',min:5,sug:30},
+  {t:'Registrar facturas que llegan',min:7,sug:20},
+  {t:'Archivar y renombrar documentos',min:4,sug:40},
+  {t:'Generar certificados o constancias',min:12,sug:10},
+  {t:'Consolidar reportes de varias hojas',min:20,sug:5},
+  {t:'Hacer seguimiento de pendientes/recordatorios',min:6,sug:15},
+  {t:'Agendar citas o turnos',min:6,sug:20},
+];
+const calcRows=document.getElementById('calcRows');
+tareas.forEach((x,i)=>{
+  const r=document.createElement('div'); r.className='rounded-xl border border-slate-200 p-3';
+  r.innerHTML=`<div class="text-[13.5px] font-medium leading-snug">${x.t}</div>
+    <div class="flex items-center gap-2 mt-2 text-sm">
+      <input type="number" min="1" value="${x.min}" data-i="${i}" data-k="min" class="cmin w-14 rounded-lg border border-slate-200 px-2 py-1.5 text-center outline-none focus:border-brand-500">
+      <span class="text-slate-400 text-[13px]">min</span>
+      <span class="text-slate-300">×</span>
+      <input type="number" min="0" placeholder="¿?" data-i="${i}" data-k="vec" class="cvec w-16 rounded-lg border border-emerald-300 px-2 py-1.5 text-center outline-none focus:border-emerald-500 placeholder:text-emerald-400 placeholder:font-bold">
+      <span class="text-slate-400 text-[13px]">veces/sem</span>
+    </div>`;
+  calcRows.appendChild(r);
+});
+function rowsData(){
+  return tareas.map((x,i)=>{
+    const min=+calcRows.querySelector(`.cmin[data-i="${i}"]`).value||0;
+    const vecEl=calcRows.querySelector(`.cvec[data-i="${i}"]`);
+    const vec=vecEl.value===''?null:(+vecEl.value||0);
+    return {min,vec,el:vecEl};
+  });
+}
+function calcLive(){
+  const d=rowsData(); let done=0,h=0;
+  d.forEach(r=>{ if(r.vec!==null){ done++; h+=r.min*r.vec*52/60; } });
+  document.getElementById('calcProg').textContent=done+'/'+tareas.length;
+  document.getElementById('calcLive').textContent=Math.round(h).toLocaleString('es-CO')+' h/año';
+  return {done,h};
+}
+calcRows.addEventListener('input',calcLive);
+function calcularTotal(){
+  const d=rowsData(), faltan=d.filter(r=>r.vec===null||r.vec<=0);
+  if(faltan.length){
+    document.getElementById('calcWarn').classList.remove('hidden');
+    faltan.forEach(r=>{ r.el.classList.add('ring-2','ring-amber-400','border-amber-400'); setTimeout(()=>r.el.classList.remove('ring-2','ring-amber-400','border-amber-400'),1500); });
+    faltan[0].el.scrollIntoView({behavior:'smooth',block:'center'}); Sound.error(); return;
+  }
+  document.getElementById('calcWarn').classList.add('hidden');
+  const {h}=calcLive(), horas=Math.round(h), dias=Math.round(horas/8);
+  document.getElementById('calcHoras').textContent=horas.toLocaleString('es-CO');
+  document.getElementById('calcDias').textContent=dias.toLocaleString('es-CO');
+  document.getElementById('calcOut').classList.remove('hidden');
+  document.getElementById('calcOut').scrollIntoView({behavior:'smooth',block:'center'});
+  confetti(); Sound.applause(); icons();
+}
+
+/* ===================== 1.2 CLASIFICADOR (10, con delay) ===================== */
+const casos=[
+  {t:'Enviar el correo de bienvenida a cada nuevo empleado',auto:true,e:'Repetitiva y con regla clara → ideal para automatizar.'},
+  {t:'Decidir a quién contratar entre dos candidatos',auto:false,e:'Requiere juicio humano. No se automatiza.'},
+  {t:'Registrar en Excel cada factura que llega',auto:true,e:'Tarea de datos, estructurada → automatizable.'},
+  {t:'Consolar a un paciente asustado',auto:false,e:'Necesita empatía humana. No es automatizable.'},
+  {t:'Avisar cuando una solicitud lleva 3 días sin respuesta',auto:true,e:'Una regla de tiempo → el flujo la vigila por ti.'},
+  {t:'Definir el presupuesto del próximo año',auto:false,e:'Decisión estratégica con criterio. No se automatiza.'},
+  {t:'Generar y enviar certificados laborales estándar',auto:true,e:'Plantilla + datos = el flujo lo arma y lo envía.'},
+  {t:'Mediar un conflicto entre dos compañeros',auto:false,e:'Requiere tacto y contexto humano.'},
+  {t:'Recordar a todos que registren su asistencia',auto:true,e:'Mensaje repetitivo y programable → automatizable.'},
+  {t:'Evaluar el desempeño y dar retroalimentación',auto:false,e:'Necesita análisis y criterio humano.'},
+  {t:'Enviar el desprendible de nómina a cada empleado',auto:true,e:'Mismo documento para muchos → el flujo lo envía solo.'},
+  {t:'Entrevistar a un aspirante al cargo',auto:false,e:'Interacción humana y valoración. No se automatiza.'},
+  {t:'Avisar cuando un contrato está por vencer',auto:true,e:'Regla de fechas → el flujo notifica a tiempo.'},
+  {t:'Diagnosticar la enfermedad de un paciente',auto:false,e:'Requiere criterio clínico profesional.'},
+  {t:'Pasar los datos de un formulario a la base',auto:true,e:'Si entra por Forms, el flujo lo registra solo.'},
+  {t:'Negociar el precio con un proveedor',auto:false,e:'Negociación humana con contexto. No automatizable.'},
+  {t:'Programar el envío mensual de la encuesta de clima',auto:true,e:'Tarea periódica fija → el flujo la lanza cada mes.'},
+  {t:'Redactar una carta de despido delicada',auto:false,e:'Tema sensible que exige tacto humano.'},
+  {t:'Notificar al jefe cuando un gasto supera el límite',auto:true,e:'Condición clara (monto) → el flujo avisa al instante.'},
+  {t:'Decidir la estrategia de mercadeo del año',auto:false,e:'Decisión creativa y estratégica. No se automatiza.'},
+];
+let cScore=0;
+const cl=document.getElementById('classList');
+document.getElementById('classTotal').textContent=casos.length;
+casos.forEach((c)=>{
+  const card=document.createElement('div'); card.className='rounded-xl border border-slate-200 p-3.5';
+  card.innerHTML=`<p class="text-sm font-medium">${c.t}</p>
+    <div class="flex gap-2 mt-2.5">
+      <button data-g="1" class="cbtn flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 py-2 text-sm font-semibold text-slate-600"><i data-lucide="check"></i> Sí se puede</button>
+      <button data-g="0" class="cbtn flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 py-2 text-sm font-semibold text-slate-600"><i data-lucide="x"></i> No</button>
+    </div>
+    <p class="fb hidden mt-2.5 text-[13px] rounded-lg px-3 py-2"></p>`;
+  const btns=card.querySelectorAll('.cbtn'), fb=card.querySelector('.fb');
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    if(card.dataset.busy||card.dataset.done) return;
+    card.dataset.busy='1';
+    const guess=b.dataset.g==='1';
+    btns.forEach(x=>x.disabled=true);
+    b.classList.add('border-brand-400','bg-brand-50','text-brand-700');
+    fb.className='fb mt-2.5 text-[13px] rounded-lg px-3 py-2 bg-slate-100 text-slate-500 flex items-center gap-2 pulse';
+    fb.innerHTML='<i data-lucide="loader"></i> Analizando…'; fb.classList.remove('hidden'); icons();
+    Sound.suspense();
+    setTimeout(()=>{
+      card.dataset.done='1'; card.dataset.busy='';
+      const ok=guess===c.auto; if(ok) cScore++;
+      const right=c.auto?btns[0]:btns[1];
+      right.className='cbtn flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border py-2 text-sm font-semibold border-emerald-300 bg-emerald-50 text-emerald-700';
+      if(!ok) b.className='cbtn flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border py-2 text-sm font-semibold border-rose-300 bg-rose-50 text-rose-700';
+      fb.className='fb mt-2.5 text-[13px] rounded-lg px-3 py-2 '+(ok?'bg-emerald-50 text-emerald-700':'bg-amber-50 text-amber-800');
+      fb.textContent=(ok?'✓ Correcto. ':'Casi. ')+c.e;
+      document.getElementById('classScore').textContent=cScore;
+      ok?Sound.success():Sound.error(); icons();
+    },1300);
+  }));
+  cl.appendChild(card);
+});
+
+/* ===================== 1.3 FACTURAS ===================== */
+let mCount=0, mStart=0, mMs=0;
+['f1','f2','f3','f4','f5'].forEach(id=>document.getElementById(id).addEventListener('focus',()=>{ if(!mStart) mStart=performance.now(); }));
+function guardarManual(){
+  const vals=['f1','f2','f3','f4','f5'].map(id=>document.getElementById(id).value.trim());
+  if(vals.some(v=>!v)){ document.getElementById('mInfo').innerHTML='⚠️ Faltan campos… y así es: a mano no puedes saltarte ninguno.'; Sound.error(); return; }
+  mCount++; mMs=performance.now()-(mStart||performance.now());
+  document.getElementById('mCount').textContent=mCount;
+  ['f1','f2','f3','f4','f5'].forEach(id=>document.getElementById(id).value='');
+  const per=mMs/mCount, proj=Math.round(per*50/1000);
+  document.getElementById('mInfo').innerHTML=`Llevas <b>${mCount}/50</b>. A este ritmo, 50 facturas ≈ <b>${proj>60?Math.round(proj/60)+' min':proj+' s'}</b>… 😮‍💨`;
+  Sound.click();
+}
+const sampleCSV=`NumeroFactura,NIT,Cliente,Valor,Fecha
+FAC-1001,900123456,Distribuciones El Roble SAS,1250000,2026-06-01
+FAC-1002,901234567,Comercializadora La 80 Ltda,890000,2026-06-02
+FAC-1003,830998877,Suministros Andinos SAS,2340000,2026-06-02
+FAC-1004,811223344,Ferreteria Central,560000,2026-06-03
+FAC-1005,900778812,Papeleria Universitaria SAS,430000,2026-06-03
+FAC-1006,901556677,Transportes Rapidos del Valle,1875000,2026-06-04
+FAC-1007,860334455,Clinica San Rafael SAS,3120000,2026-06-04
+FAC-1008,900998123,Alimentos La Cosecha Ltda,742000,2026-06-05
+FAC-1009,901334209,TecnoSoluciones SAS,1990000,2026-06-05
+FAC-1010,830665544,Muebles y Diseno Moderno,1080000,2026-06-06
+FAC-1011,900445566,Seguros del Oriente SAS,2650000,2026-06-08
+FAC-1012,811990022,Cafeteria El Buen Sabor,318000,2026-06-08
+FAC-1013,900111222,Servicios Temporales SA,0,2026-06-09
+FAC-1014,,Proveedor Sin Identificar,500000,2026-06-09`;
+let facturasData=null;
+function estadoFactura(f){
+  const valor=+f.Valor||0;
+  if(!f.NIT || valor<=0) return {txt:'Rechazada',cls:'text-rose-700 bg-rose-100',ic:'x'};
+  if(valor>=2000000) return {txt:'A aprobación',cls:'text-amber-700 bg-amber-100',ic:'alert-triangle'};
+  return {txt:'Registrada',cls:'text-emerald-700 bg-emerald-100',ic:'check'};
+}
+function parseCSV(txt){
+  const lines=txt.trim().split(/\r?\n/), head=lines[0].split(',').map(s=>s.trim());
+  return lines.slice(1).filter(l=>l.trim()).map(l=>{ const c=l.split(','), o={}; head.forEach((h,i)=>o[h]=(c[i]||'').trim()); return o; });
+}
+function descargarCsv(){
+  const blob=new Blob([sampleCSV],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='facturas.csv'; a.click();
+}
+function animBar(bar,from,to,dur,done){
+  const steps=Math.max(1,Math.round(dur/40)); let i=0;
+  const t=setInterval(()=>{ i++; bar.style.width=(from+(to-from)*i/steps)+'%'; Sound.tone(440+i*16,.03,'sine',.025);
+    if(i>=steps){ clearInterval(t); done&&done(); } },40);
+}
+function procesoAutomatico(){
+  const bar=document.getElementById('aBar'), btn=document.getElementById('aBtn'), log=document.getElementById('aLog');
+  btn.disabled=true; btn.classList.add('opacity-60');
+  btn.innerHTML='<i data-lucide="download"></i> Descargando…'; log.innerHTML='<b>1/3</b> Descargando facturas.csv…'; icons();
+  descargarCsv();
+  animBar(bar,0,45,750,()=>{
+    btn.innerHTML='<i data-lucide="upload"></i> Cargando…'; log.innerHTML='<b>2/3</b> Cargando facturas al flujo…'; icons();
+    animBar(bar,45,100,750,()=>{
+      facturasData=parseCSV(sampleCSV);
+      log.innerHTML='<b>3/3</b> Ejecutando el flujo…'; icons();
+      setTimeout(()=>{ bar.style.width='0%'; runAuto(); },200);
+    });
+  });
+}
+document.getElementById('csvFile').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{ try{ facturasData=parseCSV(rd.result); Sound.success(); runAuto(); }catch(err){ document.getElementById('aLog').textContent='No pude leer ese archivo. Usa facturas.csv.'; Sound.error(); } };
+  rd.readAsText(f,'utf-8');
+});
+function runAuto(){
+  const data=facturasData||parseCSV(sampleCSV);
+  const bar=document.getElementById('aBar'), btn=document.getElementById('aBtn');
+  btn.disabled=true; btn.classList.add('opacity-60');
+  const wrap=document.getElementById('excelWrap'), tb=document.getElementById('excelBody');
+  wrap.classList.remove('hidden'); tb.innerHTML='';
+  document.getElementById('excelStats').classList.add('hidden');
+  document.getElementById('excelCount').textContent='0/'+data.length;
+  document.getElementById('aLog').textContent='Leyendo el archivo, decidiendo y registrando…';
+  let i=0, reg=0, apr=0, rec=0;
+  const t=setInterval(()=>{
+    const f=data[i], st=estadoFactura(f);
+    if(st.txt==='Registrada') reg++; else if(st.txt==='A aprobación') apr++; else rec++;
+    const tr=document.createElement('tr'); tr.className='fade border-b border-slate-100';
+    tr.innerHTML=`<td class="px-2 py-1.5 text-slate-400">${i+1}</td>
+      <td class="px-2 py-1.5 font-semibold whitespace-nowrap">${f.NumeroFactura||''}</td>
+      <td class="px-2 py-1.5">${f.Cliente||''}</td>
+      <td class="px-2 py-1.5 text-slate-500 whitespace-nowrap">${f.NIT||'<span class=\"text-rose-500\">—</span>'}</td>
+      <td class="px-2 py-1.5 text-right tabular-nums whitespace-nowrap">$${(+f.Valor||0).toLocaleString('es-CO')}</td>
+      <td class="px-2 py-1.5 text-slate-500 whitespace-nowrap">${f.Fecha||''}</td>
+      <td class="px-2 py-1.5"><span class="inline-flex items-center gap-1 ${st.cls} rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap"><i data-lucide="${st.ic}"></i> ${st.txt}</span></td>`;
+    tb.appendChild(tr); i++;
+    bar.style.width=Math.round(i/data.length*100)+'%';
+    document.getElementById('excelCount').textContent=i+'/'+data.length;
+    tr.scrollIntoView({block:'nearest'});
+    Sound.tone(560+i*22,.04,'square',.03); icons();
+    if(i>=data.length){ clearInterval(t);
+      const stats=document.getElementById('excelStats');
+      stats.innerHTML=`<span class="text-emerald-700"><i data-lucide="check" class="inline align-middle"></i> ${reg} registradas</span>
+        <span class="text-amber-700"><i data-lucide="alert-triangle" class="inline align-middle"></i> ${apr} a aprobación</span>
+        <span class="text-rose-700"><i data-lucide="x" class="inline align-middle"></i> ${rec} rechazadas</span>`;
+      stats.classList.remove('hidden');
+      document.getElementById('aLog').innerHTML=`<b class="text-emerald-700">✓ ${data.length} facturas procesadas y filtradas en segundos.</b>`;
+      btn.innerHTML='<i data-lucide="check-check"></i> ¡Hecho!';
+      confetti(); Sound.applause();
+      const per=mCount?(mMs/mCount):25000, projMin=Math.max(1,Math.round(per*data.length/60000));
+      const v=document.getElementById('verdict3'); v.classList.remove('hidden');
+      v.innerHTML=`A mano: ~<b>${mCount?projMin+' min':'un buen rato'}</b>, y aún tendrías que <b>decidir una por una</b>. El flujo: <b>${data.length} en segundos</b>, ya clasificadas.<br>👏 Eso es automatizar.`;
+      icons();
+    }
+  },160);
+}
+
+/* ===================== EJEMPLOS REALES ===================== */
+const ejemplos=[
+  {key:'Facturas',ico:'receipt',
+    enun:'Cada vez que llega una factura por correo, alguien debe descargar el archivo, renombrarlo, copiar los datos (número, NIT, valor, fecha) a un Excel y archivar el soporte. Multiplícalo por decenas de facturas al día: horas enteras de pura digitación y el riesgo de equivocarse en un número.',
+    man:[['mail','Llega correo'],['download','Descarga'],['file-pen','Renombra'],['keyboard','Digita en Excel'],['folder','Archiva']],
+    aut:[['mail','Correo llega'],['zap','Flujo lee adjunto'],['table','Registra fila'],['bell','Notifica']],
+    comp:{tiempo:['7 min c/factura','10 segundos'],costo:['~$1.2M / mes','casi $0'],empleados:['2 digitando','1 revisando']}},
+  {key:'Permisos',ico:'calendar-check',
+    enun:'Un empleado solicita un permiso o requerimiento; alguien imprime o reenvía la solicitud, la lleva al jefe, espera su firma, le avisa al solicitante y archiva el soporte. Mientras tanto, nadie sabe en qué va el trámite ni quién lo tiene.',
+    man:[['file-text','Solicita'],['user','Lleva al jefe'],['clock','Espera firma'],['phone','Avisa'],['folder','Archiva']],
+    aut:[['clipboard-list','Forms'],['user-check','Aprueba 1 clic'],['mail','Correo auto'],['table','Excel']],
+    comp:{tiempo:['hasta 2 días','5 minutos'],costo:['demoras y reprocesos','mínimo'],empleados:['3 en el trámite','1 gestionando']}},
+  {key:'Certificados',ico:'award',
+    enun:'Un colaborador pide su certificado laboral; Recursos Humanos busca sus datos, redacta el documento en una plantilla, lo manda a firmar y lo envía por correo. Lo mismo, una y otra vez, para cada persona que lo solicita.',
+    man:[['mail','Pide certificado'],['search','Busca datos'],['file-pen','Redacta'],['pen-tool','Firma'],['send','Envía']],
+    aut:[['clipboard-list','Forms'],['file-text','Plantilla auto'],['file-check','Genera PDF'],['mail','Envía solo']],
+    comp:{tiempo:['1 a 2 días','1 minuto'],costo:['alto en horas','casi nulo'],empleados:['2 redactando','1 revisando']}},
+  {key:'Recordatorios',ico:'bell-ring',
+    enun:'Todos los días hay que revisar en un Excel qué pagos, tareas o trámites están por vencerse y escribirle, uno por uno, a cada responsable para que no se le pase. Si ese día nadie revisa, algo se vence.',
+    man:[['table','Revisa Excel'],['search','Busca vencidos'],['mail','Escribe a c/u'],['check','Marca enviado']],
+    aut:[['zap','Flujo revisa solo'],['filter','Detecta vencidos'],['send','Envía recordatorios'],['table','Registra']],
+    comp:{tiempo:['1 hora / día','automático'],costo:['se olvidan pagos','0 olvidos'],empleados:['1 todo el día','1, ya libre']}},
+];
+let exCur=0;
+const exTabs=document.getElementById('exTabs');
+ejemplos.forEach((e,i)=>{ const b=document.createElement('button'); b.className='extab shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ring-1'; b.dataset.i=i; b.innerHTML=`<i data-lucide="${e.ico}"></i> ${e.key}`; b.onclick=()=>{exCur=i;renderEx();Sound.click();}; exTabs.appendChild(b); });
+function flowNodes(arr,color){
+  return arr.map((n,idx)=>`<div class="shrink-0 flex items-center">
+      <div class="w-[88px] rounded-lg ring-1 ${color} p-2 text-center bg-white"><div class="text-lg flex justify-center">${'<i data-lucide=\"'+n[0]+'\"></i>'}</div><div class="text-[11px] font-semibold leading-tight mt-1">${n[1]}</div></div>
+      ${idx<arr.length-1?'<i data-lucide="chevron-right" class="text-slate-300 mx-0.5"></i>':''}</div>`).join('');
+}
+function renderEx(){
+  [...exTabs.children].forEach((b,i)=>b.className='extab shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ring-1 '+(i===exCur?'bg-brand-600 text-white ring-brand-600':'bg-white text-slate-600 ring-slate-200'));
+  const e=ejemplos[exCur];
+  document.getElementById('exBody').innerHTML=`
+    <div class="bg-slate-50 ring-1 ring-slate-200 rounded-xl p-4 fade">
+      <p class="text-[14px] text-slate-700"><b class="text-brand-700">El reto:</b> ${e.enun}</p>
+      <p class="text-[11px] font-bold tracking-wide text-rose-500 uppercase mt-4 mb-1.5">Hoy · manual</p>
+      <div class="flex items-center overflow-x-auto no-sb pb-1">${flowNodes(e.man,'ring-rose-200')}</div>
+      <p class="text-[11px] font-bold tracking-wide text-emerald-600 uppercase mt-3 mb-1.5">Automatizado</p>
+      <div class="flex items-center overflow-x-auto no-sb pb-1">${flowNodes(e.aut,'ring-emerald-200')}</div>
+      <div class="grid grid-cols-3 gap-2 mt-4">
+        ${metric('clock','Tiempo',e.comp.tiempo)}
+        ${metric('wallet','Costo',e.comp.costo)}
+        ${metric('users','Personas',e.comp.empleados)}
+      </div>
+    </div>`;
+  icons();
+}
+function metric(ic,label,vals){
+  return `<div class="rounded-xl bg-white ring-1 ring-slate-200 p-2.5 text-center">
+    <div class="text-brand-600 flex justify-center"><i data-lucide="${ic}"></i></div>
+    <div class="text-[11px] font-bold text-slate-400 uppercase mt-1">${label}</div>
+    <div class="text-[12px] text-rose-600 font-semibold mt-1 line-through decoration-rose-300">${vals[0]}</div>
+    <div class="text-[12.5px] text-emerald-700 font-bold">${vals[1]}</div>
+  </div>`;
+}
+renderEx();
+
+/* ===================== BPMN · ARMA EL FLUJO ===================== */
+const flujoPasos=[
+  {t:'event',i:'circle-play',l:'Llega la solicitud (Forms)'},
+  {t:'task',i:'file-text',l:'Obtener los datos'},
+  {t:'task',i:'user-check',l:'Pedir la aprobación'},
+  {t:'gw',i:'diamond',l:'¿Aprobado?'},
+  {t:'task',i:'mail',l:'Notificar y registrar'},
+  {t:'event',i:'flag',l:'Fin trazable'},
+];
+const typeRing={event:'ring-emerald-300 bg-emerald-50 text-emerald-700',task:'ring-brand-200 bg-brand-50 text-brand-700',gw:'ring-amber-300 bg-amber-50 text-amber-700'};
+const typeBar={event:'border-emerald-400',task:'border-brand-400',gw:'border-amber-400'};
+let trayOrder=[], seqOrder=[];
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function buildOrder(){
+  let s=shuffle(flujoPasos.map((_,i)=>i));
+  if(s.every((v,i)=>v===i)) s=shuffle(s);
+  trayOrder=s; seqOrder=[]; document.getElementById('orderMsg').classList.add('hidden'); renderTray(); renderSeq();
+}
+function renderTray(){
+  const box=document.getElementById('orderTray'); box.innerHTML='';
+  if(trayOrder.length===0){ box.innerHTML='<span class="text-[13px] text-slate-400 mx-auto">¡Todos colocados! Pulsa Verificar.</span>'; return; }
+  trayOrder.forEach(idx=>{
+    const p=flujoPasos[idx], b=document.createElement('button');
+    b.className='inline-flex items-center gap-1.5 rounded-full ring-1 px-3 py-2 text-[13px] font-semibold active:scale-95 transition '+typeRing[p.t];
+    b.innerHTML='<i data-lucide="'+p.i+'"></i> '+p.l;
+    b.onclick=()=>placeStep(idx);
+    box.appendChild(b);
+  });
+  icons();
+}
+function renderSeq(){
+  const box=document.getElementById('orderSeq'); box.innerHTML='';
+  if(seqOrder.length===0){ box.innerHTML='<div class="text-[13px] text-slate-400 text-center py-5 rounded-xl border-2 border-dashed border-slate-200">Toca un paso de arriba para empezar a armar tu flujo…</div>'; return; }
+  seqOrder.forEach((idx,pos)=>{
+    const p=flujoPasos[idx], row=document.createElement('div'); row.className='fade';
+    row.innerHTML=`<button class="seqitem w-full flex items-center gap-3 bg-white rounded-xl ring-1 ring-slate-200 border-l-4 ${typeBar[p.t]} p-3 text-left active:scale-[.99] transition">
+        <span class="seqnum w-6 h-6 rounded-full bg-slate-200 text-slate-600 text-[12px] font-bold flex items-center justify-center shrink-0">${pos+1}</span>
+        <i data-lucide="${p.i}" class="text-lg shrink-0"></i>
+        <span class="flex-1 text-sm font-semibold">${p.l}</span>
+        <i data-lucide="x" class="text-slate-300 shrink-0"></i>
+      </button>
+      ${pos<seqOrder.length-1?'<div class="flex justify-center text-slate-300 my-0.5"><i data-lucide="chevron-down"></i></div>':''}`;
+    row.querySelector('.seqitem').onclick=()=>removeStep(idx);
+    box.appendChild(row);
+  });
+  icons();
+}
+function placeStep(idx){ trayOrder=trayOrder.filter(x=>x!==idx); seqOrder.push(idx); Sound.click(); document.getElementById('orderMsg').classList.add('hidden'); renderTray(); renderSeq(); }
+function removeStep(idx){ seqOrder=seqOrder.filter(x=>x!==idx); trayOrder.push(idx); Sound.tone(300,.05,'sine',.05); document.getElementById('orderMsg').classList.add('hidden'); renderTray(); renderSeq(); }
+function verificarOrden(){
+  const msg=document.getElementById('orderMsg');
+  if(seqOrder.length<flujoPasos.length){ msg.className='mt-3 rounded-xl p-3 text-sm text-center font-semibold bg-amber-50 text-amber-800'; msg.textContent='Coloca todos los pasos antes de verificar.'; Sound.error(); return; }
+  const ok=seqOrder.every((idx,pos)=>idx===pos);
+  if(ok){
+    msg.className='mt-3 rounded-xl p-3 text-sm text-center font-semibold bg-emerald-50 text-emerald-700';
+    msg.innerHTML='✓ ¡Perfecto! Así fluye una solicitud automatizada.';
+    document.querySelectorAll('#orderSeq .seqnum').forEach(n=>{ n.className='seqnum w-6 h-6 rounded-full bg-emerald-500 text-white text-[12px] font-bold flex items-center justify-center shrink-0'; });
+    confetti(); Sound.applause();
+  }else{
+    msg.className='mt-3 rounded-xl p-3 text-sm text-center font-semibold bg-rose-50 text-rose-700';
+    msg.innerHTML='Casi… algunos pasos están fuera de orden. Pista: empieza por el evento verde y termina por el otro.';
+    document.querySelectorAll('#orderSeq .seqitem').forEach((el,pos)=>{ if(seqOrder[pos]!==pos){ el.classList.add('ring-2','ring-rose-300'); setTimeout(()=>el.classList.remove('ring-2','ring-rose-300'),1600); } });
+    Sound.error();
+  }
+}
+function reiniciarOrden(){ buildOrder(); }
+buildOrder();
+
+/* ===================== RETO STEPPER ===================== */
+const retoSteps=[
+  ['Descarga el Excel y súbelo a OneDrive','<b>1.</b> Descarga el archivo de registro (ya trae la <b>tabla</b> lista):<br><a href="Registro_Requerimientos.xlsx" download class="inline-flex items-center gap-2 my-2 bg-emerald-600 text-white font-bold rounded-lg px-4 py-2.5 text-sm" style="text-decoration:none"><i data-lucide="file-spreadsheet"></i> Descargar Registro_Requerimientos.xlsx</a><br><b>2.</b> Entra a <b>onedrive.com</b> con tu cuenta <b>@cesde.edu.co</b>.<br><b>3.</b> Sube el Excel (arrástralo, o usa <b>Cargar → Archivos</b>).<br><b>4.</b> Ábrelo una vez para confirmar que se ve la <b>tabla</b>. El flujo lo usará más adelante para registrar las solicitudes.','excel.png'],
+  ['Entra a Forms y crea el formulario','<b>1.</b> Abre <b>forms.office.com</b> con tu cuenta <b>@cesde.edu.co</b>.<br><b>2.</b> Clic en <b>+ Nuevo formulario</b> (las tarjetas Cuestionario/Registro son plantillas; nosotros empezamos <b>en blanco</b>).<br><b>3.</b> Donde dice <b>“Formulario sin título”</b>, escribe el título: <b>Solicitud de requerimiento</b>.','paso5.png'],
+  ['Agrega los campos del formulario','Clic en <b>+ Agregar nuevo</b> por cada pregunta, elige el tipo y escribe el texto:<br>• <b>Nombre del solicitante</b> — Texto<br>• <b>Correo del solicitante</b> — Texto<br>• <b>Tipo de requerimiento</b> — Opción (Permiso / Insumo / Certificado / Otro)<br>• <b>Descripción o justificación</b> — Texto (párrafo), <b>déjala NO obligatoria</b><br>• <b>Fecha requerida</b> — Fecha<br>Se guarda solo en tu cuenta; no tienes que publicar nada.','paso6.png'],
+  ['Entra a Power Automate','<b>1.</b> Abre <b>make.powerautomate.com</b> e inicia sesión con tu correo <b>@cesde.edu.co</b>.<br><b>2.</b> Llegarás a la pantalla de <b>Inicio</b>.<br><b>3.</b> Arriba a la derecha, verifica que el entorno diga <b>CESDE</b>.<br><b>4.</b> Ubica en el <b>menú izquierdo</b> la opción <b>Crear</b>. 👇','paso1.png'],
+  ['Crea el flujo y ponle nombre','<b>1.</b> En el menú izquierdo, clic en <b>+ Crear</b>.<br><b>2.</b> Clic en la tarjeta <b>“Flujo de nube automatizado”</b>.<br><b>3.</b> En la ventana que se abre, en <b>“Nombre de flujo”</b> escribe <i>Solicitud de requerimientos</i> (o el nombre que prefieras).','paso2.png'],
+  ['Elige el disparador de Forms','En la misma ventana, en <b>“Elija el desencadenador del flujo”</b> escribe <b>Forms</b> en el buscador y selecciona <b>“Cuando se envía una respuesta nueva” (Microsoft Forms)</b>. Cuando quede marcada con el chulo azul, clic en <b>Crear</b>.','paso3.png'],
+  ['Entra al editor del flujo','Se abre el <b>editor</b> con la tarjeta <b>“Cuando se envía una respuesta nueva”</b>. Es normal que diga <b>“⚠ Parámetros no válidos”</b>: solo significa que todavía falta indicarle <b>cuál formulario</b> usar. Lo hacemos en el siguiente paso.','paso4.png'],
+  ['Conecta tu formulario','Haz clic en la tarjeta <b>“Cuando se envía una respuesta nueva”</b>. En el campo <b>“Id. del formulario”</b> despliega la lista y <b>selecciona</b> tu formulario <i>Solicitud de requerimiento</i>. El aviso de parámetros desaparece.','paso7.png'],
+  ['Obtén los detalles de la respuesta','<b>1.</b> Justo <b>debajo</b> de la tarjeta del disparador, clic en el botón <b>+</b>.<br><b>2.</b> Elige <b>“Agregar una acción”</b>.<br><b>3.</b> En el buscador escribe <b>Forms</b> (o <i>“obtener los detalles”</i>).<br><b>4.</b> Selecciona <b>“Obtener los detalles de la respuesta”</b> (Microsoft Forms).<br><b>5.</b> En <b>“Id. del formulario”</b> selecciona el mismo: <b>Solicitud de requerimiento</b>.<br><b>6.</b> En <b>“Id. de respuesta”</b> haz clic y, en el <b>contenido dinámico</b>, elige <b>“Id. de respuesta”</b>.<br>💡 Si no ves el contenido dinámico, busca el ícono del <b>rayo ⚡</b> dentro del campo.','paso8.png'],
+  ['Pide la aprobación','<b>1.</b> Clic en <b>+</b> → <b>“Agregar una acción”</b>.<br><b>2.</b> Busca <b>Approvals</b> y elige <b>“Iniciar y esperar una aprobación”</b>.<br><b>3.</b> En <b>Tipo de aprobación</b> elige <b>“Aprobar/Rechazar – Primero en responder”</b>.<br><b>4.</b> En <b>Título</b> escribe <i>Nueva solicitud de</i> y agrega el dato del <b>nombre</b> (contenido dinámico).<br><b>5.</b> En <b>“Asignado a”</b> pon tu correo (o el del jefe).<br>⚠️ La primera vez, Aprobaciones puede pedirte <b>autorizar el conector</b>: acepta con tu cuenta <b>@cesde.edu.co</b>.','paso9.png'],
+  ['Agrega la Condición','Clic en <b>+</b> → <b>“Agregar una acción”</b> → busca <b>“Condición”</b> (Control). A la izquierda pon el dinámico <b>“Resultado”</b>, operador <b>“es igual a”</b>, valor <b>Approve</b>. Se crean dos caminos: <b>verdadero</b> y <b>falso</b>.','paso10.png'],
+  ['Rama aprobado: agrega fila a Excel','En el recuadro <b>True (verde)</b> → <b>+</b> → <b>“Agregar una acción”</b> → <b>Excel Online (Business)</b> → <b>“Agregar una fila a una tabla”</b>.<br><b>Archivo:</b> <i>Registro_Requerimientos.xlsx</i> · <b>Tabla:</b> <i>Tabla1</i>.<br>Llena las columnas con el ⚡: Solicitante, Correo, Tipo; en <b>Estado</b> escribe <b>Aprobado</b>; en Aprobador, tu correo.','paso11.png'],
+  ['Rama aprobado: correo de confirmación','Debajo del Excel (aún en <b>True</b>) → <b>+</b> → <b>“Agregar una acción”</b> → <b>Office 365 Outlook</b> → <b>“Enviar un correo electrónico (V2)”</b>.<br><b>A:</b> usa la <b>ruedita ⚙</b> del campo → <i>valor personalizado</i> → ⚡ <b>Correo del solicitante</b>.<br><b>Asunto:</b> <i>Tu solicitud fue aprobada</i>.<br><b>Cuerpo:</b> un mensaje corto (puedes insertar el <i>Tipo de requerimiento</i> con ⚡).','paso12.png'],
+  ['Rama rechazado (False)','En el recuadro <b>False (rojo)</b> repite <b>lo mismo</b>: <b>“Agregar una fila a una tabla”</b> (igual, pero <b>Estado = Rechazado</b>) y <b>“Enviar un correo (V2)”</b> con asunto <i>Tu solicitud fue rechazada</i>.','paso13.png'],
+  ['Guarda y PRUEBA el flujo','Arriba a la derecha clic en <b>Guardar</b>. Luego <b>Probar → Manualmente → Guardar y probar</b>. Abre tu <b>formulario</b>, envía una solicitud de prueba, <b>aprueba o rechaza</b> y observa llegar el <b>correo</b> y aparecer la <b>fila en Excel</b>. 🎉','paso14.png'],
+];
+let doneState=JSON.parse(localStorage.getItem('reto_done')||'[]');
+let wizI=Math.min(retoSteps.length-1, Math.max(0, +(localStorage.getItem('wiz_i')||0)));
+function renderWiz(){
+  const s=retoSteps[wizI], done=doneState.includes(wizI), last=retoSteps.length-1;
+  document.getElementById('wizCount').textContent='Paso '+(wizI+1)+' de '+retoSteps.length;
+  document.getElementById('wizDone').textContent=doneState.length+' completados';
+  document.getElementById('wizBar').style.width=((wizI+1)/retoSteps.length*100)+'%';
+  document.getElementById('wizCard').innerHTML=`
+    <div class="flex items-center gap-3">
+      <div class="shrink-0 w-9 h-9 rounded-full ${done?'bg-emerald-500':'bg-brand-600'} text-white font-extrabold flex items-center justify-center">${done?'✓':wizI+1}</div>
+      <h3 class="font-display font-extrabold text-lg leading-tight">${s[0]}</h3>
+    </div>
+    <div class="mt-3 text-[15px] text-slate-700 leading-relaxed">${s[1]}</div>
+    <img src="capturas/${s[2]||'x'}" alt="Captura: ${s[0]}" loading="lazy" onerror="this.style.display='none'" onclick="zoomImg(this.src)" class="mt-3 w-full rounded-lg ring-1 ring-slate-200 cursor-zoom-in" />
+    <button onclick="wizToggle()" class="mt-4 w-full inline-flex items-center justify-center gap-2 font-bold rounded-xl py-3 transition ${done?'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-300':'bg-emerald-600 text-white'}">
+      <i data-lucide="${done?'check-circle-2':'circle'}"></i> ${done?'¡Hecho! (toca para desmarcar)':'Marcar como hecho'}
+    </button>`;
+  const prev=document.getElementById('wizPrev'), next=document.getElementById('wizNext');
+  prev.disabled=wizI===0; prev.style.opacity=wizI===0?'.4':'1';
+  next.disabled=wizI===last; next.style.opacity=wizI===last?'.4':'1';
+  localStorage.setItem('wiz_i',wizI); icons();
+}
+function wizNext(){ if(wizI<retoSteps.length-1){ wizI++; renderWiz(); Sound.nav(); } }
+function wizPrev(){ if(wizI>0){ wizI--; renderWiz(); Sound.nav(); } }
+function wizToggle(){
+  const i=wizI;
+  if(doneState.includes(i)){ doneState=doneState.filter(x=>x!==i); Sound.click(); }
+  else{ doneState.push(i); Sound.success(); }
+  localStorage.setItem('reto_done',JSON.stringify(doneState));
+  renderWiz();
+  if(doneState.includes(i)){
+    if(doneState.length===retoSteps.length){ confetti(); Sound.applause(); setTimeout(confetti,500); setTimeout(showCelebrate,350); }
+    else if(i<retoSteps.length-1){ setTimeout(wizNext,450); }
+  }
+}
+function showCelebrate(){ const c=document.getElementById('celebrate'); c.classList.remove('hidden'); c.classList.add('flex'); icons(); }
+function hideCelebrate(){ const c=document.getElementById('celebrate'); c.classList.add('hidden'); c.classList.remove('flex'); Sound.click(); }
+renderWiz();
+
+/* ===================== MEMORIAS ===================== */
+['memo1','memo2','memo3'].forEach(id=>document.getElementById(id).value=localStorage.getItem(id)||'');
+function saveMemo(){ ['memo1','memo2','memo3'].forEach(id=>localStorage.setItem(id,document.getElementById(id).value)); const p=document.getElementById('memoSaved'); p.classList.remove('hidden'); p.classList.add('flex'); setTimeout(()=>{p.classList.add('hidden');p.classList.remove('flex')},2500); }
+function downloadMemo(){ saveMemo(); const txt='MIS MEMORIAS · Bootcamp Power Automate CESDE\n==========================================\n\nLo mas importante:\n'+document.getElementById('memo1').value+'\n\nProceso que voy a automatizar:\n'+document.getElementById('memo2').value+'\n\nMi duda:\n'+document.getElementById('memo3').value+'\n'; const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'})); a.download='mis-memorias-bootcamp.txt'; a.click(); }
+
+/* ===================== EVALUACIÓN ===================== */
+document.querySelectorAll('[data-seg]').forEach(seg=>{ const opts=seg.querySelectorAll('.seg-opt'); opts.forEach(l=>l.addEventListener('click',()=>{ opts.forEach(x=>x.className='seg-opt cursor-pointer text-center text-sm font-semibold rounded-xl border border-slate-200 py-3'); l.className='seg-opt cursor-pointer text-center text-sm font-semibold rounded-xl border border-brand-500 bg-brand-50 text-brand-700 py-3'; })); });
+document.querySelectorAll('.stars').forEach(s=>{ const name=s.dataset.star; for(let i=0;i<5;i++){ const b=document.createElement('button'); b.type='button'; b.className='star leading-none'; b.innerHTML='<i data-lucide="star"></i>'; b.addEventListener('click',()=>{ [...s.children].forEach((x,j)=>x.classList.toggle('on',j<=i)); document.querySelector('input[name="'+name+'"]').value=i+1; Sound.click(); }); s.appendChild(b); } });
+const form=document.getElementById('evalForm');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const msg=document.getElementById('formMsg'), btn=document.getElementById('submitBtn');
+  const data=Object.fromEntries(new FormData(form).entries()); msg.className='hidden';
+  if(!data.claridad||!data.utilidad||!data.recomienda){ msg.className='rounded-xl p-3.5 text-sm text-center font-semibold bg-amber-50 text-amber-800'; msg.textContent='Por favor califica las 3 preguntas con estrellas.'; Sound.error(); return; }
+  data.fecha=new Date().toISOString();
+  data.memorias={importante:localStorage.getItem('memo1')||'',automatizar:localStorage.getItem('memo2')||'',duda:localStorage.getItem('memo3')||''};
+  data.retoCompletado=doneState.length;
+  btn.disabled=true; btn.innerHTML='Enviando…';
+  try{
+    const r=await fetch('/api/registro',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    if(!r.ok) throw new Error('bad');
+    msg.className='rounded-xl p-3.5 text-sm text-center font-semibold bg-emerald-50 text-emerald-700'; msg.innerHTML='¡Gracias '+data.nombre.split(' ')[0]+'! Tu registro quedó guardado.';
+    form.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);
+    confetti(); Sound.applause(); setTimeout(()=>next(),1200);
+  }catch(err){ btn.disabled=false; btn.innerHTML='<i data-lucide="send"></i> Enviar mi registro'; icons(); msg.className='rounded-xl p-3.5 text-sm text-center font-semibold bg-rose-50 text-rose-700'; msg.textContent='No se pudo enviar. Revisa tu conexión e intenta de nuevo.'; Sound.error(); }
+});
+
+render(); icons();
+</script>
+</body>
+</html>
